@@ -67,12 +67,12 @@ export function Chatbot() {
   return <>
     <button ref={launcher} className="chat-launcher" onClick={() => setOpen(true)} aria-label={luna.chat.open} aria-haspopup="dialog" aria-expanded={open} aria-controls="luna-chat">
       <span className="launcher-label">{luna.chat.launcher}<Icon name="chat" size={17} /></span>
-      <span className="launcher-avatar"><Img src={luna.images.avatar} alt="" variant="avatar" /><span className="launcher-spark"><Icon name="spark" size={14} /></span></span>
+      <span className="launcher-avatar"><Img src={luna.images.botAvatar} alt="" variant="avatar" className="bot-photo" /><span className="launcher-spark"><Icon name="spark" size={14} /></span></span>
     </button>
     <dialog ref={dialog} id="luna-chat" className="chat-dialog" aria-labelledby="chat-title" aria-describedby="chat-description" onCancel={(event) => { event.preventDefault(); setOpen(false); }} onClose={() => setOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
       <div className="chat-panel">
         <header className="chat-header">
-          <Img src={luna.images.avatar} alt="" variant="avatar" className="chat-avatar" />
+          <Img src={luna.images.botAvatar} alt="" variant="avatar" className="chat-avatar bot-photo" />
           <div><h2 id="chat-title">{luna.chat.name}</h2><p><span className="status-dot" />{luna.chat.status}</p></div>
           <button className="ohf-icon-btn icon-button chat-close" onClick={() => setOpen(false)} aria-label={luna.chat.close}><Icon name="close" /></button>
         </header>

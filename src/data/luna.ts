@@ -13,7 +13,7 @@ export const luna = {
   instagram: 'https://www.instagram.com/lunacarrascov/',
   whatsapp: 'https://wa.me/51984900977',
   tiktok: null as string | null, // Reemplaza por la URL real cuando esté disponible.
-  images: { avatar: '/img/luna-moodboard.png', workshop: '/img/luna-enero-reference.png', coaching: '' },
+  images: { avatar: '/img/luna-moodboard.png', botAvatar: '/img/luna-bot.jpg', workshop: '/img/luna-enero-reference.png', coaching: '' },
   visual: {
     firstName: 'LUNA', lastName: 'Carrasco', label: 'BAILA · EXPLORA · CONECTA',
     handwritten: 'Más movimiento.\nMás tú.', strip: ['BAILAR', 'CRECER', 'SENTIR', 'SER TÚ'],
