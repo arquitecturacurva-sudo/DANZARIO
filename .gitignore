@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+.verification/
+.tools/
+.vercel/
+# Referencias locales ajenas a los recursos publicados de la web.
+/IMG_*.png
+/*.pdf

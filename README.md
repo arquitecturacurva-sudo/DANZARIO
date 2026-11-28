@@ -1,24 +1,89 @@
-# DANZARIO
-Browser-based class planning tool for dance teachers — choreography tracking, monthly cycles, student attendance and feedback, service templates, and emotional tracker. Built as a single HTML file.
+# Luna Carrasco — prototipo
 
-A browser-based planning tool built for dance teachers who want to 
-organize their classes with intention — and not forget to take care 
-of themselves in the process.
+Link en bio mobile-first con React, TypeScript y Vite. Sin backend, cuentas, almacenamiento ni IA real. Contenido en español, columna de hasta 480 px y asistente simulado. Dirección visual editorial Y2K / pop glam, con crema, rosa, fucsia y negro.
 
-## What it does
+## Correr localmente
 
-- **Processes** — monthly choreography cycles with shared progress tracking
-- **Services** — define your own (monthly program, private class, drop-in, etc.)
-- **Cycles** — per-student attendance stats, evaluation criteria, and feedback
-- **Class planner** — time-block itinerary, warmup, dynamics, emotional tracker
-- **Free classes** — register one-off sessions and mark them as done
-- **Fully offline** — runs as a single HTML file, no server needed
+Requiere Node.js 22.18+ (recomendado Node 24 LTS) y npm.
 
-## Stack
+```sh
+npm install
+npm run dev
+```
 
-Single `index.html` — React 18 (via CDN), Babel standalone, localStorage persistence.
-No build step. Open in browser and go.
+Abre la URL que imprime Vite. Para generar y revisar el sitio estático:
 
-## Status
+```sh
+npm run build
+npm run preview
+npm test
+```
 
-Prototype stage — built iteratively from a real teacher's workflow.
+## Contenido, links y horarios
+
+La información está organizada en tres bloques:
+
+1. **Base permanente:** `src/data/luna.ts` contiene la propuesta integral, los seis ejes de desarrollo, seis clases mensuales, preguntas frecuentes, políticas, perfil y contenido visual. `src/data/faq.ts` organiza los criterios de respuesta.
+2. **Campaña temporal:** `src/data/campaign.ts` contiene el nombre, periodo, sede, horario, inicio, tarifas y ventanas de preventa. Para una nueva convocatoria, sustituye `activeCampaign` sin reescribir la base permanente. La tarjeta principal y las respuestas del chat reutilizan ese objeto. Precios en céntimos de PEN; fechas ISO `AAAA-MM-DD` y límites de preventa inclusivos según `America/Lima`.
+3. **Información privada de inscripción:** el número de Yape y los comprobantes no están incluidos en el código público de la aplicación. Se comunican por el formulario oficial o directamente con Luna al avanzar con la inscripción. Ocultar un dato con CSS o un desplegable no lo vuelve privado.
+
+La convocatoria configurada es **enero de 2027**, inicio martes 12 de enero, martes y jueves de 8:30 a 9:30 pm en Garage Studio, Barranco. Las tarifas S/160, S/170 y S/190 tienen audiencia y fechas propias. Son datos de esa campaña: no se reutilizan para clases privadas, sueltas ni para una convocatoria posterior. No hay disponibilidad en tiempo real ni segundo horario confirmado. Una vez pasado el mes de la campaña, el motor deja de ofrecer sus fechas y tarifas como vigentes.
+
+No se ha especificado una tarifa para alumnas actuales entre el 6 y el 31 de diciembre: el motor no les asigna automáticamente la preventa para alumnas nuevas. Se muestran las ventanas documentadas y se deriva cualquier caso particular a Luna. Tampoco se conserva la preventa por llenar el formulario si el pago ocurre después de su plazo.
+
+Julio se conserva como edición anterior en un desplegable; su precio y horario son históricos. La clase suelta del 22/11/2026 también aparece identificada como anterior y su CTA consulta próximas fechas. TikTok queda como «Próximamente» hasta completar su URL.
+
+### Inscripciones y condiciones
+
+`luna.enrollment.conditions` contiene las condiciones del espacio, agrupadas en cinco desplegables. La base nueva añade congelamiento médico sustentado de máximo un mes para el mes inmediatamente siguiente, tolerancia excepcional de 5 a 10 minutos y cierre del ingreso a los 30 minutos. Los casos médicos y las excepciones se derivan a Luna. Se mantiene el plazo confirmado de pago como máximo una semana antes del inicio; las tarifas promocionales tienen además sus propios vencimientos.
+
+El chatbot presenta primero el Taller y ofrece «Conocer la experiencia» o «Quiero inscribirme». El proceso es: formulario oficial → revisión de tarifa → pago → comprobante en el formulario → confirmación tras verificar el pago. No pide datos personales, médicos ni archivos por chat, ni comprueba pagos o reserva vacantes. **La inscripción abre el formulario oficial de 2027** configurado en `activeCampaign.formUrl`, cuyo destino se verificó en navegador sin completar ni enviar respuestas. Luna sigue atendiendo dudas y casos particulares. Para cambiar el formulario, sustituye esa URL HTTPS; si se deja `null`, el chat vuelve a derivar a Luna. No reutilices el formulario histórico de julio para enero.
+
+Los testimonios y las miniaturas están identificados como ejemplos. Los reels apuntan al perfil de Instagram; reemplaza los enlaces por URLs de reels reales si corresponde. La conversación solo vive en memoria y se pierde al recargar.
+
+## Fotos y colores
+
+1. Copia fotos optimizadas WebP/AVIF a `public/img/`.
+2. En `luna.images.avatar`, `luna.images.workshop` y `luna.reels[n].image` coloca rutas como `/img/luna.webp`. El componente `Img` conserva el gradiente si no hay ruta o la imagen falla. Ajusta el texto alternativo al contenido real de cada foto en `App.tsx`; usa vacío en imágenes decorativas.
+3. Cambia los tokens `--cream`, `--pink`, `--hot-pink`, `--red`, `--lilac` y `--ink` en `src/styles/index.css`. El bloque `.ohf.luna-theme` adapta las variables del sistema Open Higgsfield. `luna.visual` contiene los textos decorativos editables.
+
+Las fuentes del moodboard —Archivo Black, Bodoni Moda, Manrope y Caveat— se sirven localmente desde paquetes npm. La portada y los avatares utilizan los dos PNG aportados por el usuario, copiados a `public/img/`. Los recortes son CSS y se aplican solo a esos archivos de referencia; una foto nueva vuelve al comportamiento normal de `Img`. Los reels siguen siendo ejemplos identificados. Para publicación, sustituir los montajes de referencia por fotografías individuales optimizadas. No se usan los PNG de productos de la carpeta raíz.
+
+### Open Higgsfield
+
+El repositorio solicitado está clonado en `.tools/open-higgsfield` (ignorado por Git). Su `src/openhiggsfield/openhiggsfield.css` se conservó en `src/styles/openhiggsfield.css` y se importa antes del tema de Luna. La web utiliza el ámbito `.ohf` y sus controles `.ohf-chip`, `.ohf-input`, `.ohf-icon-btn` y `.ohf-btn-accent`. La copia local permite que `npm install && npm run dev` funcione sin descargar el repositorio ni configurar una API. Ver [procedencia y decisiones visuales](docs/diseno-editorial.md).
+
+No se ejecutó generación de imágenes ni se introdujeron credenciales: el usuario indicó que no tiene una clave de plataforma. La clave solo sería necesaria para generar recursos desde el estudio; no se necesita para el CSS o la web de Luna.
+
+## Conectar un LLM más adelante
+
+La UI solo consume `getReply(message): Promise<Reply>` de `src/chatbot/engine.ts`. Reemplaza el motor mock por una llamada a un endpoint propio que devuelva `{ text, action?: { label, href } }`. Mantén las claves del proveedor en el servidor; nunca en Vite, el navegador ni variables `VITE_*`. El backend futuro debe validar el mensaje y la salida, restringir los enlaces de acciones a destinos permitidos, limitar solicitudes y utilizar una base de conocimiento aprobada con derivación a Luna si faltan datos. El panel ya maneja espera y errores.
+
+## Accesibilidad y verificación
+
+Dialog nativo con foco modal, cierre con Escape, retorno del foco y scroll interno; controles con nombres accesibles, foco visible, respuestas anunciadas, carrusel por teclado y movimiento reducido. El prototipo no envía mensajes automáticamente: WhatsApp se abre para que la persona revise y envíe.
+
+Ejecuta `npm run build` antes de `npm test`. Las pruebas cubren bienvenida integral, campaña reemplazable, separación de datos permanentes, fechas inclusivas de preventa en Lima, campañas vencidas, privacidad del bundle, enlace definitivo pendiente, estados de pago, políticas y derivación. La meta es Lighthouse móvil >90: medir sobre `npm run preview`, porque el servidor de desarrollo incluye herramientas de Vite. No confundir esa meta con un resultado medido; el rendimiento cambia con fotos, hosting y red.
+
+Verificación del motor actualizado: compilación y 16 pruebas, incluida la selección del formulario oficial y la alternativa a WhatsApp si falta el enlace. En la revisión móvil anterior se comprobó la bienvenida desde el primer párrafo, ambos caminos iniciales, las tarifas de enero y el cierre con Escape con retorno del foco; sin desbordamiento horizontal a 320 y 390 px ni errores de consola observados. Lighthouse queda pendiente de medición. La conversación solo se conserva en memoria de la pestaña.
+
+## Para producción
+
+### GitHub y Vercel
+
+Repositorio de publicación: [arquitecturacurva-sudo/DANZARIO](https://github.com/arquitecturacurva-sudo/DANZARIO), rama `main`. `vercel.json` declara Vite, instalación con `npm ci`, compilación con `npm run build` y salida `dist`. El proyecto Vercel indicado por el usuario es `danzario`, en `curvas-projects-299d745e`; su integración Git debe apuntar a esta rama, con la raíz del repositorio como Root Directory. Al hacer push, Vercel realizará su despliegue automático si esa integración está activa. No se necesitan variables de entorno ni una clave de Higgsfield para servir esta web.
+
+Se conserva `noindex, nofollow` porque el contenido mantiene elementos de prototipo. Los archivos de referencia locales, los PDF de trabajo, `.tools`, `.verification`, `.vercel` y `node_modules` quedan fuera de Git. Los recursos usados por la página sí se incluyen en `public/`.
+
+La propuesta de verificación asistida de yapeos y posterior automatización mediante pasarela está en [docs/plan-verificacion-yape.md](docs/plan-verificacion-yape.md). Es un plan: todavía no se habilitaron cobros ni se conectaron servicios de pagos.
+
+Configurar dominio y hosting HTTPS; incorporar analítica con la privacidad correspondiente; validar horarios, sedes, cupos, precios y testimonios; añadir fotos reales y enlaces de TikTok/reels; publicar formulario de inscripción con tratamiento de datos; integrar un chatbot con IA a través de backend seguro si se desea. En `index.html`, sustituir el Open Graph de referencia por una imagen final con URL absoluta, añadir `og:url` y canonical con el dominio real y retirar `noindex, nofollow` después de aprobar el contenido.
+
+```text
+src/
+  components/  # UI, imágenes, carrusel, chat e iconos
+  data/        # Contenido editable y base de conocimiento
+  chatbot/     # Contrato Reply, motor mock y pruebas
+  styles/      # Sistema visual y responsive
+public/img/    # Fotos reemplazables y Open Graph de referencia
+```

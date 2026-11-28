@@ -1,0 +1,9 @@
+.tools
+.verification
+.git
+node_modules
+dist
+.env*
+*.tsbuildinfo
+IMG_*.png
+*.pdf
