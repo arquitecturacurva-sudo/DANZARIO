@@ -1,6 +1,8 @@
 import { luna, whatsappUrl } from '../data/luna';
 import { ExternalLink } from './ExternalLink';
 import { Icon } from './Icon';
+import { activeCampaign } from '../data/campaign';
+import { formatPrice } from '../chatbot/campaign';
 
 export function EnrollmentInfo() {
   const { enrollment, julyWorkshop } = luna;
@@ -11,6 +13,16 @@ export function EnrollmentInfo() {
       <h2 id="enrollment-title">{enrollment.title}</h2>
     </div>
     <p className="enrollment-intro">{enrollment.description}</p>
+    <div className="campaign-investment">
+      <h3>{enrollment.investmentTitle} · {activeCampaign.label}</h3>
+      <ul>{activeCampaign.rates.map((rate) => <li key={rate.audience}><strong>{formatPrice(rate.amountCents)}</strong><div><span>{rate.audienceLabel}</span><small>{rate.datesLabel}</small></div></li>)}</ul>
+      <p>{enrollment.rateNote}</p>
+    </div>
+    <div className="registration-guide">
+      <h3>{enrollment.registrationTitle}</h3>
+      <ol>{enrollment.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      <p>{enrollment.confirmation}</p>
+    </div>
     <div className="policy-list">
       {enrollment.groups.map((group, index) => <details key={group.id} className="policy-group" id={group.id}>
         <summary><span className="policy-number">0{index + 1}</span><span>{group.title}</span><Icon name="chevron" size={16} /></summary>

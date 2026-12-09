@@ -75,6 +75,11 @@ h3 { font: 500 31px/1.1 var(--serif); letter-spacing: -.9px; }
 .class-details { list-style: none; padding: 0; margin: 20px 0 17px; display: grid; gap: 11px; }
 .class-details li { display: flex; gap: 9px; align-items: flex-start; font-size: 12px; line-height: 1.8; }
 .class-details svg { margin-top: 3px; color: #98114f; }
+.workshop-schedules { margin: 0 0 18px; }
+.workshop-schedules ul { list-style: none; padding: 0; margin: 9px 0 0; display: grid; gap: 8px; }
+.workshop-schedules li { display: grid; gap: 4px; padding: 13px; background: #fff8f099; border: 1px solid #1115; border-radius: 3px; }
+.workshop-schedules strong { font-size: 13px; line-height: 1.6; }
+.workshop-schedules li > span { font-size: 11px; line-height: 1.7; color: #79103e; }
 .soldout { display: flex; align-items: center; gap: 6px; font-size: 9px; margin-bottom: 17px; color: #5c3d48; }
 .soldout > span { width: 4px; height: 4px; background: #99124e; border-radius: 50%; }
 .button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 14px 17px; min-height: 49px; border-radius: 3px; font-size: 12px; font-weight: 800; transition: transform .2s, background .2s, color .2s; }
@@ -121,6 +126,19 @@ h3 { font: 500 31px/1.1 var(--serif); letter-spacing: -.9px; }
 .private-card .text-link { border-top: 0; }
 .enrollment { margin-top: 42px; }
 .enrollment-intro { font-size: 12px; line-height: 1.9; color: #51464a; margin: -3px 0 20px; }
+.campaign-investment { padding: 20px 18px; margin-bottom: 22px; border: 1px solid #1116; border-radius: 4px; background: #f7a5c833; }
+.campaign-investment h3, .registration-guide h3 { font: 800 14px/1.6 'Manrope', sans-serif; letter-spacing: 0; }
+.campaign-investment ul { list-style: none; padding: 0; margin: 15px 0; display: grid; gap: 13px; }
+.campaign-investment li { display: flex; gap: 12px; align-items: flex-start; }
+.campaign-investment li > strong { min-width: 56px; font-size: 17px; line-height: 1.5; }
+.campaign-investment li > div { display: grid; gap: 4px; }
+.campaign-investment li span { font-size: 11px; line-height: 1.7; font-weight: 700; }
+.campaign-investment li small, .campaign-investment > p { font-size: 11px; line-height: 1.8; color: #51464a; }
+.registration-guide { margin-bottom: 22px; }
+.registration-guide ol { margin: 12px 0; padding-left: 22px; display: grid; gap: 8px; font-size: 12px; line-height: 1.8; }
+.registration-guide li { padding-left: 4px; }
+.registration-guide li::marker { color: #98114f; font-weight: 800; }
+.registration-guide > p { font-size: 12px; font-weight: 700; line-height: 1.8; }
 .policy-list { display: grid; gap: 8px; }
 .policy-group { border: 1px solid #1116; border-radius: 4px; background: #fff8f066; }
 .policy-group summary, .archive-card summary { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 16px; cursor: pointer; list-style: none; font-size: 12px; line-height: 1.6; font-weight: 700; }

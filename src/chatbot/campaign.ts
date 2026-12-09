@@ -25,6 +25,10 @@ export function campaignPrices(campaign: Campaign): string {
   return `${campaign.name} (${campaign.label}):\n\n${campaign.rates.map((rate) => `${formatPrice(rate.amountCents)} — ${rate.audienceLabel}, ${rate.datesLabel}.`).join('\n')}`;
 }
 
+export function campaignSchedule(campaign: Campaign): string {
+  return `${campaign.days}:\n${campaign.schedules.map((slot) => `${slot.time} — ${slot.level}.`).join('\n')}`;
+}
+
 export function officialFormUrl(campaign: Campaign): string | null {
   if (!campaign.formUrl) return null;
   try {

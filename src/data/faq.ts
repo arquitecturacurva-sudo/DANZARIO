@@ -1,6 +1,6 @@
 import { luna } from './luna.ts';
 import type { Campaign } from './campaign.ts';
-import { campaignPrices, isCampaignExpired } from '../chatbot/campaign.ts';
+import { campaignPrices, campaignSchedule, isCampaignExpired } from '../chatbot/campaign.ts';
 
 export type FaqEntry = {
   id: string;
@@ -32,7 +32,6 @@ export const permanentFaq: readonly FaqEntry[] = [
   { id: 'monthly-classes', keywords: ['cuantas clases', 'cuantas sesiones', 'seis clases', '6 clases', 'clases al mes', 'incluye la mensualidad'], answer: experience.monthlyClasses },
   { id: 'bring', keywords: ['que llevo', 'que llevar', 'debo llevar', 'necesito llevar', 'ropa', 'agua', 'vestimenta'], answer: experience.bring },
   { id: 'beginners', keywords: ['experiencia previa', 'nunca he bailado', 'nunca baile', 'no se bailar', 'sin experiencia', 'principiante', 'principiantes', 'necesito experiencia'], answer: experience.beginners },
-  { id: 'levels', keywords: ['nivel', 'niveles', 'all levels'], answer: experience.levels },
   { id: 'beyond', keywords: ['ademas de bailar', 'mas alla', 'solo coreografias', 'solamente coreografias', 'solo aprender', 'que se trabaja', 'que puedo desarrollar', 'desarrollo personal'], answer: experience.beyond },
   ...experience.dimensions.map((dimension, index) => ({ id: `dimension-${index}`, keywords: dimension.keywords, answer: dimension.text })),
   { id: 'experience', keywords: ['conocer la experiencia', 'la experiencia', 'que es el taller', 'en que consiste', 'propuesta', 'integral', 'que ofrecen'], answer: `${experience.overview}\n\n${experience.beyond}` },
@@ -46,6 +45,7 @@ export const permanentFaq: readonly FaqEntry[] = [
 export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
   const expired = isCampaignExpired(campaign, now);
   const campaignAnswer = (answer: string) => expired ? luna.chat.expiredCampaign : answer;
+  const scheduleAnswer = campaignAnswer(`${campaign.label}\n${campaignSchedule(campaign)}\n\nInicio: ${campaign.startLabel}. ${experience.monthlyClasses}`);
   const july = luna.julyWorkshop;
   const routing: readonly FaqEntry[] = [
     { id: 'payment-status', keywords: ['ya pague', 'ya hice el pago', 'pago verificado', 'mi pago', 'confirmada', 'confirmado', 'confirmacion', 'ya envie', 'ya adjunte', 'verificar pago', 'verifica mi pago'], answer: luna.chat.paymentStatus, action: 'whatsapp' },
@@ -55,13 +55,12 @@ export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
     { id: 'drop-in', keywords: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: luna.chat.dropInPrice, action: 'whatsapp' },
     { id: 'price-deadline', keywords: ['pagar despues', 'pago despues', 'mantener el precio', 'mantener precio', 'fuera de preventa', 'guardar la preventa'], answer: campaignAnswer(luna.chat.priceRule), action: 'whatsapp' },
     { id: 'price', keywords: prices, answer: campaignAnswer(`${campaignPrices(campaign)}\n\n${luna.chat.priceRule}`), action: 'whatsapp' },
-    { id: 'second-schedule', keywords: ['segundo horario', 'otro horario', 'otros horarios', 'otra hora'], answer: campaignAnswer(`${luna.chat.noOtherSchedule} ${campaign.schedule}.`), action: 'whatsapp' },
     { id: 'payment-deadline', keywords: ['pago', 'pagar', 'pagos'], context: ['cuando', 'plazo', 'limite', 'antes', 'fecha'], answer: campaignAnswer(`${conditions.payment.text} ${luna.chat.priceRule}`), action: 'whatsapp' },
     { id: 'registration', keywords: ['inscribirme', 'inscribir', 'inscripcion', 'inscripciones', 'formulario', 'formularios', 'reservar', 'reserva', 'reservas', 'renovar', 'quiero participar', 'quiero ir', 'quiero entrar', 'como me anoto', 'yape', 'plin', 'comprobante', 'adjuntar', 'datos personales', 'datos de pago', 'numero de pago', 'como pagar', 'como pago', 'pago', 'pagos', 'pagar'], answer: campaignAnswer(luna.chat.enrollmentForm), action: expired ? 'whatsapp' : 'registration' },
     { id: 'location', keywords: locations, answer: campaignAnswer(`${campaign.name}: ${campaign.venue}, ${campaign.address}.`) },
-    { id: 'schedule', keywords: schedules, answer: campaignAnswer(`${campaign.label}: ${campaign.schedule}. Inicio: ${campaign.startLabel}. ${experience.monthlyClasses}`) },
+    { id: 'schedule', keywords: [...schedules, 'segundo horario', 'otro horario', 'otros horarios', 'otra hora', 'nivel', 'niveles', 'all levels', 'introductorio', 'introductoria', 'retador', 'retadora', '7:30', '8:30', '9:30', '19:30', '20:30', '21:30'], answer: scheduleAnswer },
     { id: 'availability', keywords: ['cupo', 'cupos', 'vacante', 'vacantes', 'disponibilidad'], answer: luna.chat.availability, action: 'whatsapp' },
-    { id: 'campaign', keywords: ['enero', 'convocatoria', 'verano'], answer: campaignAnswer(`${campaign.name}. ${campaign.schedule}. Inicio: ${campaign.startLabel}. ${luna.chat.availability}`), action: 'whatsapp' },
+    { id: 'campaign', keywords: ['enero', 'convocatoria', 'verano'], answer: campaignAnswer(`${campaign.name}.\n${campaignSchedule(campaign)}\nInicio: ${campaign.startLabel}. ${luna.chat.availability}`), action: 'whatsapp' },
     { id: 'workshop', keywords: ['taller', 'coreografico'], answer: `${experience.overview}\n\n${experience.beyond}` },
   ];
   // Casos personales y políticas preceden a las consultas temporales; los saludos quedan al final.

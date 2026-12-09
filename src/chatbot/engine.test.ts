@@ -19,10 +19,19 @@ test('la bienvenida presenta el taller integral antes de preguntar y ofrece dos 
   assert.deepEqual([...luna.chat.welcomeReplies], ['Conocer la experiencia', 'Quiero inscribirme']);
 });
 
-test('horarios y sede pertenecen a enero de 2027 y no se inventa un segundo horario', () => {
-  assert.ok(reply('Horarios').text.includes(activeCampaign.startLabel));
+test('las consultas de horarios y niveles muestran ambos turnos de enero de 2027', () => {
+  for (const question of ['Horarios', '¿Hay un segundo horario?', '¿Tienes otra hora?', '¿Hay niveles?', 'All Levels Introductorio', 'Nivel retador', '¿Hay clases a las 7:30?']) {
+    const answer = reply(question);
+    assert.ok(answer.text.includes(activeCampaign.startLabel), question);
+    assert.ok(answer.text.includes(activeCampaign.days), question);
+    for (const slot of activeCampaign.schedules) {
+      assert.ok(answer.text.includes(slot.time), question);
+      assert.ok(answer.text.includes(slot.level), question);
+    }
+    assert.ok(!answer.text.includes('No hay un segundo horario'), question);
+    assert.equal(answer.action, undefined, question);
+  }
   assert.ok(reply('¿Dónde son las clases?').text.includes(activeCampaign.address));
-  assert.ok(reply('¿Hay un segundo horario?').text.includes(luna.chat.noOtherSchedule));
   assert.ok(!reply('Horarios').text.includes('22/11'));
 });
 
@@ -54,13 +63,17 @@ test('cambiar de campaña cambia precios y fechas sin alterar la base permanente
   const original = JSON.stringify(permanentFaq);
   const next: Campaign = {
     ...activeCampaign, id: 'prueba-futura', period: '2027-03', label: 'Convocatoria de prueba',
-    name: 'Campaña de prueba', startLabel: 'Fecha de prueba', schedule: 'Horario de prueba',
+    name: 'Campaña de prueba', startLabel: 'Fecha de prueba', days: 'Días de prueba',
+    schedules: [{ id: 'prueba', time: 'Horario de prueba', level: 'Nivel de prueba' }],
     rates: [{ audience: 'all', audienceLabel: 'Tarifa de prueba', amountCents: 23000, startsOn: '2027-02-01', endsOn: null, datesLabel: 'periodo de prueba' }],
   };
   const answer = resolveReply('Precios', next, new Date('2027-02-10T17:00:00Z')).text;
   assert.ok(answer.includes('S/230'));
   assert.ok(!answer.includes('S/160') && !answer.includes('S/170') && !answer.includes('enero'));
   assert.ok(resolveReply('Horarios', next, now).text.includes('Horario de prueba'));
+  const changedSchedule = resolveReply('¿Hay otro horario?', next, now).text;
+  assert.ok(changedSchedule.includes('Nivel de prueba'));
+  assert.ok(!changedSchedule.includes('Introductorio') && !changedSchedule.includes('7:30'));
   assert.equal(JSON.stringify(permanentFaq), original);
   assert.ok(permanentFaq.every((item) => !/S\/\d|enero de 2027|12 de enero/.test(item.answer)));
 });
@@ -69,6 +82,8 @@ test('las campañas vencidas no ofrecen sus precios ni formulario como vigentes'
   const after = new Date('2027-02-01T05:00:00Z');
   assert.equal(resolveReply('Precios', activeCampaign, after).text, luna.chat.expiredCampaign);
   assert.equal(resolveReply('Quiero inscribirme', activeCampaign, after).text, luna.chat.expiredCampaign);
+  assert.equal(resolveReply('Segundo horario', activeCampaign, after).text, luna.chat.expiredCampaign);
+  assert.equal(resolveReply('All Levels Retador', activeCampaign, after).text, luna.chat.expiredCampaign);
   assert.equal(rateForPaymentDate(activeCampaign, 'new', after), null);
   assert.equal(resolveReply('Nunca he bailado', activeCampaign, after).text, luna.experience.beginners);
 });
@@ -83,7 +98,7 @@ test('la inscripción deriva a Luna mientras falta el formulario definitivo', ()
 });
 
 test('la campaña activa enlaza al formulario oficial de 2027 sin ofrecer el formulario histórico', () => {
-  const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfUKICKKvQZYcsU4XhR0zmPQ5EEpFZ_e046aBxMn2uL9r7UwA/viewform';
+  const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfUKICKKvQZYcsU4XhR0zmPQ5EEpFZ_e046aBxMn2uL9r7UwA/viewform?usp=header';
   const answer = reply('Quiero inscribirme');
   assert.equal(activeCampaign.formUrl, formUrl);
   assert.equal(answer.action?.href, formUrl);
@@ -91,6 +106,16 @@ test('la campaña activa enlaza al formulario oficial de 2027 sin ofrecer el for
   assert.equal(answer.action?.label, luna.chat.formCta);
   assert.ok(!answer.text.includes(luna.chat.formPending));
   assert.notEqual(answer.action?.href, luna.julyWorkshop.formUrl);
+});
+
+test('la inscripción explica los seis pasos y elegir un nivel no oculta el formulario', () => {
+  for (const question of ['Quiero inscribirme', 'Quiero inscribirme en All Levels Introductorio', 'Formulario del horario retador']) {
+    const answer = reply(question);
+    assert.equal(answer.action?.href, activeCampaign.formUrl, question);
+    for (const step of luna.enrollment.steps) assert.ok(answer.text.includes(step), question);
+    assert.ok(answer.text.includes(luna.enrollment.confirmation), question);
+    assert.ok(answer.text.includes('Completar el formulario sin pagar no reserva un cupo'), question);
+  }
 });
 
 test('un formulario configurado se ofrece solo al avanzar con la inscripción', () => {
@@ -124,7 +149,7 @@ test('ninguna declaración de pago o consulta de cupos confirma una inscripción
 
 test('la base integral y las políticas responden sin depender de campaña', () => {
   const cases = [
-    ['Nunca he bailado', luna.experience.beginners], ['¿Hay niveles?', luna.experience.levels],
+    ['Nunca he bailado', luna.experience.beginners],
     ['¿Cuántas clases incluye la mensualidad?', luna.experience.monthlyClasses], ['¿Qué debo llevar?', luna.experience.bring],
     ['¿Puedo congelar mi mensualidad?', luna.enrollment.conditions.freezing.text],
     ['¿Qué pasa si llego tarde?', luna.enrollment.conditions.punctuality.text],

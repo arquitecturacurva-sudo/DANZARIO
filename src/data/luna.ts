@@ -1,5 +1,15 @@
 import { activeCampaign } from './campaign.ts';
 
+const registrationSteps = [
+  'Completa tus datos.',
+  'Indica si ya has formado parte del Taller Coreográfico.',
+  'Elige el horario en el que deseas inscribirte.',
+  'Revisa la información de pago que te corresponde.',
+  'Realiza el pago y adjunta tu comprobante en el formulario.',
+  'Lee y acepta los términos y condiciones.',
+] as const;
+const registrationConfirmation = 'Tu inscripción quedará confirmada una vez verificado el pago.';
+
 // Contenido público permanente. Fechas, precios y promociones se editan en campaign.ts.
 export const luna = {
   name: 'Luna Carrasco',
@@ -37,7 +47,7 @@ export const luna = {
     subtitle: activeCampaign.name,
     artTitle: 'SEXY', artSubtitle: 'DANCE', artNote: 'EXPRÉSATE SIN LÍMITES',
     months: activeCampaign.label, start: activeCampaign.startLabel, startLabel: 'Inicio',
-    schedule: activeCampaign.schedule, artYear: activeCampaign.startsOn.slice(2, 4),
+    days: activeCampaign.days, schedules: activeCampaign.schedules, schedulesLabel: 'Horarios disponibles', artYear: activeCampaign.startsOn.slice(2, 4),
     level: 'Todos los niveles', address: `${activeCampaign.venue}, ${activeCampaign.address}`,
     badge: 'Disponibilidad por confirmar con Luna', cta: 'Consultar inscripción',
     message: `Hola, Luna. Me interesa ${activeCampaign.name}. ¿Me compartes el formulario oficial y confirmas la disponibilidad y la tarifa que me corresponde?`,
@@ -75,6 +85,9 @@ export const luna = {
     eyebrow: 'INSCRIPCIONES Y CUIDADO DEL ESPACIO', title: 'Antes de dar el paso',
     description: 'Un espacio para bailar, crecer y sentirnos seguras. Conoce cómo reservamos los cupos y cuidamos el proceso juntas.',
     termsLink: 'Ver inscripciones y condiciones',
+    investmentTitle: 'Inversión',
+    rateNote: 'La tarifa que te corresponde depende de si ya formas parte del Taller Coreográfico y de la fecha en que realizas tu pago.',
+    registrationTitle: 'Cómo inscribirte', steps: registrationSteps, confirmation: registrationConfirmation,
     payment: { note: 'Los datos de pago se comparten durante la inscripción, a través del formulario oficial o directamente con Luna. No envíes datos personales ni comprobantes por este chat.' },
     conditions: {
       reservation: { title: 'Reserva de cupo', text: 'Completar el formulario sin pagar no constituye una reserva. Completa el formulario oficial, revisa tu tarifa, realiza el pago y adjunta allí el comprobante. La inscripción se confirma una vez verificado el pago.' },
@@ -151,10 +164,9 @@ export const luna = {
     dropInPrice: 'El precio y las próximas fechas de las clases sueltas no están publicados aquí. Luna puede confirmarte la inversión y la disponibilidad.',
     julyPrefix: 'Edición anterior de julio (finalizada):',
     julyReminder: 'Estos datos son históricos y no indican precio, horario ni disponibilidad de la convocatoria vigente.',
-    enrollmentForm: 'Para inscribirte, completa el formulario oficial, revisa la tarifa que te corresponde, realiza el pago y adjunta allí el comprobante. El formulario sin pago no reserva un cupo: tu inscripción se confirma una vez verificado el pago. No envíes datos personales ni comprobantes por este chat.',
+    enrollmentForm: `Para inscribirte en el formulario oficial:\n\n${registrationSteps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\n\n${registrationConfirmation} Completar el formulario sin pagar no reserva un cupo. No envíes datos personales ni comprobantes por este chat.`,
     formPending: 'Por ahora, Luna te compartirá el formulario oficial y confirmará la disponibilidad.',
     paymentStatus: 'El chatbot no puede verificar pagos ni confirmar inscripciones. Luna o el equipo deben revisar el pago; recibir una captura o enviar el formulario no confirma el cupo.',
-    noOtherSchedule: 'Solo está confirmado el horario de la convocatoria vigente. No hay un segundo horario anunciado.',
     priceRule: 'La tarifa depende de tu condición y de la fecha en que realizas el pago. Solo se conserva la preventa si pagas dentro de su periodo; no se aplican descuentos ni excepciones desde el chat.',
     expiredCampaign: 'La convocatoria configurada ya finalizó. Sus fechas y precios no se aplican a una nueva edición. Escribe a Luna para conocer la información vigente.',
     historicalCampaign: 'Esa es una edición anterior. Para consultar sus detalles o tu inscripción, habla directamente con Luna; sus condiciones no deben confundirse con la convocatoria vigente.',

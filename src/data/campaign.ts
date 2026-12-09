@@ -17,7 +17,8 @@ export type Campaign = {
   startLabel: string;
   venue: string;
   address: string;
-  schedule: string;
+  days: string;
+  schedules: readonly { id: string; time: string; level: string }[];
   formUrl: string | null;
   rates: readonly CampaignRate[];
 };
@@ -31,8 +32,12 @@ export const activeCampaign: Campaign = {
   startLabel: 'Martes 12 de enero de 2027',
   venue: 'Garage Studio',
   address: 'Av. San Martín 209, Barranco, Lima',
-  schedule: 'Martes y jueves · 8:30–9:30 pm',
-  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfUKICKKvQZYcsU4XhR0zmPQ5EEpFZ_e046aBxMn2uL9r7UwA/viewform',
+  days: 'Martes y jueves',
+  schedules: [
+    { id: 'introductorio', time: '7:30 p. m. a 8:30 p. m.', level: 'All Levels Introductorio' },
+    { id: 'retador', time: '8:30 p. m. a 9:30 p. m.', level: 'All Levels Retador' },
+  ],
+  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfUKICKKvQZYcsU4XhR0zmPQ5EEpFZ_e046aBxMn2uL9r7UwA/viewform?usp=header',
   rates: [
     { audience: 'current', audienceLabel: 'Preventa para alumnas actuales', amountCents: 16000, startsOn: '2026-11-20', endsOn: '2026-12-05', datesLabel: 'del 20 de noviembre al 5 de diciembre de 2026' },
     { audience: 'new', audienceLabel: 'Preventa para alumnas nuevas', amountCents: 17000, startsOn: '2026-12-05', endsOn: '2026-12-31', datesLabel: 'del 5 al 31 de diciembre de 2026' },
