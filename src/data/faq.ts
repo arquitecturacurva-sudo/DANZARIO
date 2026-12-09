@@ -36,7 +36,8 @@ export const permanentFaq: readonly FaqEntry[] = [
   ...experience.dimensions.map((dimension, index) => ({ id: `dimension-${index}`, keywords: dimension.keywords, answer: dimension.text })),
   { id: 'experience', keywords: ['conocer la experiencia', 'la experiencia', 'que es el taller', 'en que consiste', 'propuesta', 'integral', 'que ofrecen'], answer: `${experience.overview}\n\n${experience.beyond}` },
   { id: 'private', keywords: ['privada', 'privadas', 'privado', 'privados'], answer: luna.chat.privateReply, action: 'whatsapp' },
-  { id: 'coaching', keywords: ['coaching', 'personal', 'personales', '1 a 1', '1:1', 'paquete'], answer: luna.chat.coachingReply, action: 'whatsapp' },
+  { id: 'future-service', keywords: ['uno a uno coaching', 'uno a uno', '1 a 1', '1:1'], answer: luna.chat.futureService },
+  { id: 'inside', keywords: ['inside session', 'inside', 'insight session', 'coaching'], answer: luna.chat.insideReply, action: 'whatsapp' },
   { id: 'terms', keywords: ['condiciones', 'terminos', 'reglas', 'politicas', 'politica'], answer: luna.chat.termsSummary, action: 'whatsapp' },
   { id: 'hello', keywords: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches'], answer: luna.chat.greeting },
 ];
@@ -51,8 +52,11 @@ export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
     { id: 'payment-status', keywords: ['ya pague', 'ya hice el pago', 'pago verificado', 'mi pago', 'confirmada', 'confirmado', 'confirmacion', 'ya envie', 'ya adjunte', 'verificar pago', 'verifica mi pago'], answer: luna.chat.paymentStatus, action: 'whatsapp' },
     { id: 'july', keywords: ['julio'], answer: `${luna.chat.julyPrefix} ${july.schedule}. ${july.priceLabel}: ${july.price}. ${luna.chat.julyReminder}`, action: 'whatsapp' },
     { id: 'historical', keywords: ['oct dic', 'octubre', 'cierre de ano', 'taller de 2026'], answer: luna.chat.historicalCampaign, action: 'whatsapp' },
-    { id: 'private-price', keywords: prices, context: ['privada', 'privadas', 'privado', 'privados', 'coaching', 'personal', 'personales', '1 a 1', '1:1'], answer: luna.chat.privatePrice, action: 'whatsapp' },
-    { id: 'drop-in', keywords: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: luna.chat.dropInPrice, action: 'whatsapp' },
+    { id: 'inside-price', keywords: prices, context: ['inside', 'insight', 'coaching'], answer: luna.chat.insidePrice, action: 'whatsapp' },
+    { id: 'private-price', keywords: prices, context: ['privada', 'privadas', 'privado', 'privados', 'personal', 'personales'], answer: luna.chat.privatePrice, action: 'whatsapp' },
+    { id: 'drop-in-price', keywords: prices, context: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: luna.chat.dropInPrice, action: 'whatsapp' },
+    { id: 'drop-in', keywords: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: `${luna.dropIn.description} ${luna.dropIn.participation}`, action: 'whatsapp' },
+    ...permanentFaq.filter((entry) => ['private', 'inside'].includes(entry.id)),
     { id: 'price-deadline', keywords: ['pagar despues', 'pago despues', 'mantener el precio', 'mantener precio', 'fuera de preventa', 'guardar la preventa'], answer: campaignAnswer(luna.chat.priceRule), action: 'whatsapp' },
     { id: 'price', keywords: prices, answer: campaignAnswer(`${campaignPrices(campaign)}\n\n${luna.chat.priceRule}`), action: 'whatsapp' },
     { id: 'payment-deadline', keywords: ['pago', 'pagar', 'pagos'], context: ['cuando', 'plazo', 'limite', 'antes', 'fecha'], answer: campaignAnswer(`${conditions.payment.text} ${luna.chat.priceRule}`), action: 'whatsapp' },
@@ -64,5 +68,5 @@ export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
     { id: 'workshop', keywords: ['taller', 'coreografico'], answer: `${experience.overview}\n\n${experience.beyond}` },
   ];
   // Casos personales y políticas preceden a las consultas temporales; los saludos quedan al final.
-  return [...permanentFaq.filter((entry) => !['hello', 'private', 'coaching'].includes(entry.id)), ...routing, ...permanentFaq.filter((entry) => ['private', 'coaching', 'hello'].includes(entry.id))];
+  return [...permanentFaq.filter((entry) => !['hello', 'private', 'inside'].includes(entry.id)), ...routing, ...permanentFaq.filter((entry) => entry.id === 'hello')];
 }

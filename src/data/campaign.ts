@@ -27,7 +27,7 @@ export const activeCampaign: Campaign = {
   id: 'enero-2027',
   period: '2027-01',
   label: 'Enero 2027',
-  name: 'Taller Coreográfico 2027 — Preventa de verano',
+  name: 'Taller Coreográfico · Verano 2027',
   startsOn: '2027-01-12',
   startLabel: 'Martes 12 de enero de 2027',
   venue: 'Garage Studio',

@@ -42,6 +42,24 @@ test('los tres precios identifican audiencia, campaña y ventanas de pago', () =
   assert.ok(answer.includes(activeCampaign.label));
   assert.equal(reply('Precio de una clase privada').text, luna.chat.privatePrice);
   assert.equal(reply('Precio de clases sueltas').text, luna.chat.dropInPrice);
+  assert.equal(reply('Precio de Inside Session').text, luna.chat.insidePrice);
+});
+
+test('los servicios activos se explican sin ofrecer Uno a uno + Coaching', () => {
+  assert.equal(reply('Inside Session').text, luna.chat.insideReply);
+  assert.equal(reply('¿Qué es coaching?').text, luna.chat.insideReply);
+  assert.equal(reply('Clases privadas').text, luna.chat.privateReply);
+  assert.ok(reply('¿Qué son las clases sueltas?').text.includes(luna.dropIn.description));
+  for (const message of ['Quiero inscribirme en Inside Session', 'Horarios de Inside Session', 'Formulario para clases privadas']) {
+    const answer = reply(message);
+    assert.equal(answer.action?.kind, 'whatsapp', message);
+    assert.ok(!answer.text.includes('7:30') && !answer.text.includes('12 de enero'), message);
+    assert.notEqual(answer.action?.href, activeCampaign.formUrl, message);
+  }
+  for (const message of ['Uno a uno + Coaching', 'Precio coaching 1 a 1']) {
+    assert.equal(reply(message).text, luna.chat.futureService);
+    assert.equal(reply(message).action, undefined);
+  }
 });
 
 test('las tarifas tienen límites inclusivos y usan la fecha de pago en Lima', () => {

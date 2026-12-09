@@ -9,6 +9,9 @@ const registrationSteps = [
   'Lee y acepta los términos y condiciones.',
 ] as const;
 const registrationConfirmation = 'Tu inscripción quedará confirmada una vez verificado el pago.';
+const workshopDescription = 'Un espacio para aprender coreografías y explorar tu expresión a través del movimiento. En cada clase trabajamos musicalidad, conciencia corporal, presencia y confianza, con espacio para probar, equivocarte y disfrutar del proceso a tu ritmo.';
+
+export type Testimonial = { name: string; initials: string; quote: string; detail: string; image?: string };
 
 // Contenido público permanente. Fechas, precios y promociones se editan en campaign.ts.
 export const luna = {
@@ -21,6 +24,7 @@ export const luna = {
   quote: 'Te ayudo a conectar con tu potencial y atreverte a ser más tú.',
   welcome: 'Un espacio para bailar y volver a ti.',
   instagram: 'https://www.instagram.com/lunacarrascov/',
+  instagramSubscription: null as string | null, // Enlace directo de suscripción, pendiente de confirmar.
   whatsapp: 'https://wa.me/51984900977',
   tiktok: null as string | null, // Reemplaza por la URL real cuando esté disponible.
   images: { avatar: '/img/luna-instagram.jpg', botAvatar: '/img/luna-bot.jpg', workshop: '/img/luna-enero-reference.png', coaching: '' },
@@ -39,15 +43,13 @@ export const luna = {
     classes: 'Encuentra tu movimiento', classesNote: 'ELIGE TU PRÓXIMO PASO',
     testimonials: 'Lo que se siente al bailar', testimonialsNote: 'VOCES DE LA COMUNIDAD',
     content: 'Un poquito de mi mundo', contentNote: 'MI CONTENIDO', contentLink: 'Ver Instagram',
-    travels: 'El movimiento nos lleva lejos', travelsNote: 'VIAJES Y COLABORACIONES',
-    travelsDescription: 'Otras ciudades. Nuevas conexiones. La misma pasión por moverme.',
   },
   workshop: {
-    eyebrow: 'BAILE · CONEXIÓN · ACTITUD', title: 'Taller Coreográfico',
-    subtitle: activeCampaign.name,
+    eyebrow: 'BAILE · CONEXIÓN · ACTITUD', title: activeCampaign.name,
+    manifesto: 'Bailar, sentir, crecer, ser tú.', description: workshopDescription,
     artTitle: 'SEXY', artSubtitle: 'DANCE', artNote: 'EXPRÉSATE SIN LÍMITES',
     months: activeCampaign.label, start: activeCampaign.startLabel, startLabel: 'Inicio',
-    days: activeCampaign.days, schedules: activeCampaign.schedules, schedulesLabel: 'Horarios disponibles', artYear: activeCampaign.startsOn.slice(2, 4),
+    days: activeCampaign.days, schedules: activeCampaign.schedules, schedulesLabel: 'Horarios disponibles', artYear: activeCampaign.startsOn.slice(0, 4),
     level: 'Todos los niveles', address: `${activeCampaign.venue}, ${activeCampaign.address}`,
     badge: 'Disponibilidad por confirmar con Luna', cta: 'Consultar inscripción',
     message: `Hola, Luna. Me interesa ${activeCampaign.name}. ¿Me compartes el formulario oficial y confirmas la disponibilidad y la tarifa que me corresponde?`,
@@ -82,8 +84,8 @@ export const luna = {
     formNote: 'Formulario de la edición anterior de julio. Para próximas ediciones, consulta con Luna.',
   },
   enrollment: {
-    eyebrow: 'INSCRIPCIONES Y CUIDADO DEL ESPACIO', title: 'Antes de dar el paso',
-    description: 'Un espacio para bailar, crecer y sentirnos seguras. Conoce cómo reservamos los cupos y cuidamos el proceso juntas.',
+    eyebrow: 'INSCRIPCIONES Y CUIDADO DEL ESPACIO', title: 'Inscripción y condiciones del taller',
+    description: 'Estas condiciones corresponden al Taller Coreográfico. Conoce cómo reservamos los cupos y cuidamos el proceso juntas.',
     termsLink: 'Ver inscripciones y condiciones',
     investmentTitle: 'Inversión',
     rateNote: 'La tarifa que te corresponde depende de si ya formas parte del Taller Coreográfico y de la fecha en que realizas tu pago.',
@@ -113,27 +115,28 @@ export const luna = {
     cta: 'Consultar con Luna',
     message: 'Hola, Luna. Leí las condiciones de inscripción. Quisiera confirmar la disponibilidad, el precio y el formulario de la edición que me interesa.',
   },
-  coaching: {
-    eyebrow: 'TU PROCESO, A TU RITMO', title: 'Clases personales y coaching 1 a 1',
-    description: 'Un paquete para ti, que quieres llevar tu baile a otro nivel. Conecta con tu cuerpo y dale espacio a tu propia versión.',
-    tag: 'UN ESPACIO SOLO PARA TI', cta: 'Quiero dar ese paso',
-    message: 'Hola, Luna. Me interesa el paquete de clases personales y coaching 1 a 1. ¿Me cuentas cómo funciona y cuál es el precio?',
+  insideSession: {
+    eyebrow: 'EXPLORACIÓN Y DESARROLLO PERSONAL', title: 'Inside Session',
+    description: 'Un espacio que combina coaching y movimiento, con un mayor énfasis en el coaching. Para quienes quieren explorar su proceso personal a través del cuerpo, más allá de aprender una coreografía.',
+    tag: 'CONECTA CON TU PROCESO', cta: 'Conocer Inside Session',
+    message: 'Hola, Luna. Me interesa Inside Session. ¿Me cuentas cómo es la experiencia y cómo puedo participar?',
   },
   dropIn: {
-    title: 'Clases sueltas', day: '22', month: 'NOV', date: 'Edición anterior · domingo 22/11/2026',
-    time: '11:00 am–1:00 pm', location: 'Miraflores',
-    locationNote: 'Consulta las próximas fechas y sedes con Luna.', cta: 'Consultar próximas clases',
+    title: 'Clases sueltas', eyebrow: 'UNA CLASE, TU PROPIO RITMO',
+    description: 'Sesiones individuales para bailar, explorar una coreografía y conocer la experiencia sin inscribirte en el programa mensual.',
+    participation: 'Consulta con Luna la próxima fecha, la sede y la disponibilidad para participar.', cta: 'Consultar próximas clases',
     message: 'Hola, Luna. Me interesan las próximas clases sueltas. ¿Me compartes fechas, precio y disponibilidad?',
   },
   privateClass: {
-    title: 'Clases privadas', description: 'Tu espacio. Tu ritmo. Tu siguiente nivel.', cta: 'Conversemos',
+    title: 'Clases privadas', description: 'Un espacio de baile adaptado a tus objetivos, para trabajar lo que quieres desarrollar y avanzar a tu ritmo.',
+    reservation: 'Escríbele a Luna para consultar disponibilidad y reservar tu clase.', cta: 'Consultar y reservar',
     message: 'Hola, Luna. Quisiera coordinar una clase privada. ¿Me compartes disponibilidad, lugar y precio?',
   },
   testimonials: [
     { name: 'Alumna 01', initials: 'A', quote: 'Llegué buscando aprender una coreografía y encontré un espacio para soltarme y confiar en mí.', detail: 'Taller coreográfico' },
     { name: 'Alumna 02', initials: 'M', quote: 'Poder moverme a mi ritmo y sin compararme hizo que disfrutara muchísimo más el proceso.', detail: 'Clases personales' },
     { name: 'Alumna 03', initials: 'V', quote: 'Me llevo las ganas de seguir bailando y de atreverme un poquito más cada día.', detail: 'Clase suelta' },
-  ],
+  ] as readonly Testimonial[],
   testimonialDisclaimer: 'Textos de ejemplo para el prototipo.',
   reels: [
     { title: 'Un poco de baile', category: 'MOVIMIENTO', image: '', variant: 'violet' },
@@ -141,7 +144,17 @@ export const luna = {
     { title: 'Dentro del proceso', category: 'CREACIÓN', image: '', variant: 'orange' },
   ],
   reelDisclaimer: 'Vista previa de ejemplo · abre el perfil de Instagram',
-  travels: [ { place: 'Argentina', code: 'ARG' }, { place: 'Cancún', code: 'MEX' }, { place: 'Francia', code: 'FRA' } ],
+  collaborations: {
+    title: 'Creemos algo juntas', eyebrow: 'COLABORACIONES',
+    description: 'Marcas, workshops, eventos y proyectos audiovisuales. Si tienes una idea para crear juntas, conversemos.',
+    cta: 'Proponer una colaboración',
+    message: 'Hola, Luna. Vengo de tu página y me gustaría proponerte una colaboración.',
+  },
+  international: {
+    title: 'Bailamos sin fronteras', eyebrow: 'EL MOVIMIENTO NOS CONECTA',
+    description: 'Estés donde estés, acompáñame y sigue conectando con el baile. Forma parte de este espacio a través de mi suscripción en Instagram.',
+    cta: 'Suscribirme en Instagram',
+  },
   footer: { message: 'Con cariño y mucho movimiento.', credit: 'Luna Carrasco · Lima, Perú', prototype: 'Prototipo · 2026' },
   ui: {
     skip: 'Ir al contenido', previous: 'Testimonio anterior', next: 'Siguiente testimonio',
@@ -160,7 +173,8 @@ export const luna = {
     error: 'No pude responder en este momento. Puedes escribirle directamente a Luna.',
     fallbackMessage: 'Hola, Luna. Vengo de tu página y me gustaría consultar: ',
     handoff: '¡Claro! Puedes conversar directamente con Luna por WhatsApp y contarle qué estás buscando.',
-    privatePrice: 'El precio de las clases privadas y del coaching 1 a 1 no está publicado aquí. Luna puede confirmarte el valor según lo que necesites.',
+    privatePrice: 'El precio de las clases privadas no está publicado aquí. Luna puede confirmarte el valor según lo que necesites.',
+    insidePrice: 'El precio de Inside Session no está publicado aquí. Luna puede contarte cómo funciona la experiencia y confirmarte la inversión.',
     dropInPrice: 'El precio y las próximas fechas de las clases sueltas no están publicados aquí. Luna puede confirmarte la inversión y la disponibilidad.',
     julyPrefix: 'Edición anterior de julio (finalizada):',
     julyReminder: 'Estos datos son históricos y no indican precio, horario ni disponibilidad de la convocatoria vigente.',
@@ -170,9 +184,10 @@ export const luna = {
     priceRule: 'La tarifa depende de tu condición y de la fecha en que realizas el pago. Solo se conserva la preventa si pagas dentro de su periodo; no se aplican descuentos ni excepciones desde el chat.',
     expiredCampaign: 'La convocatoria configurada ya finalizó. Sus fechas y precios no se aplican a una nueva edición. Escribe a Luna para conocer la información vigente.',
     historicalCampaign: 'Esa es una edición anterior. Para consultar sus detalles o tu inscripción, habla directamente con Luna; sus condiciones no deben confundirse con la convocatoria vigente.',
-    termsSummary: 'No hay devoluciones ni recuperación de clases perdidas. El congelamiento se permite solo por motivos médicos sustentados, por un máximo de un mes y para el mes inmediatamente siguiente. Si prefieres no aparecer en fotos o videos, avisa antes de clase. Puedes revisar todas las condiciones en «Antes de dar el paso»; Luna atiende las consultas particulares.',
-    privateReply: 'Puedes coordinar una clase privada con Luna. Ella te confirmará la disponibilidad, el lugar y el precio por WhatsApp.',
-    coachingReply: 'Las clases personales y el coaching 1 a 1 son un paquete para una persona que quiere llevar su baile a otro nivel. Luna puede contarte los detalles y el precio.',
+    termsSummary: 'En el Taller Coreográfico no hay devoluciones ni recuperación de clases perdidas. El congelamiento se permite solo por motivos médicos sustentados, por un máximo de un mes y para el mes inmediatamente siguiente. Si prefieres no aparecer en fotos o videos, avisa antes de clase. Puedes revisar «Inscripción y condiciones del taller» dentro de su tarjeta; Luna atiende las consultas particulares.',
+    privateReply: 'Las clases privadas son un espacio de baile adaptado a tus objetivos, para trabajar lo que quieres desarrollar y avanzar a tu ritmo. Escríbele a Luna para consultar disponibilidad, lugar, precio y reservar tu clase.',
+    insideReply: 'Inside Session es un espacio de exploración y desarrollo personal que combina coaching y movimiento, con un mayor énfasis en el coaching. Va más allá de aprender una coreografía. Luna puede contarte cómo participar.',
+    futureService: 'La propuesta Uno a uno + Coaching todavía no está disponible. Puedes consultar por el Taller Coreográfico, las clases privadas, las clases sueltas o Inside Session.',
     locationUnknown: 'La dirección exacta de la clase suelta está por confirmar. Consulta con Luna antes de ir.',
     availability: 'No tengo acceso a la disponibilidad real. Luna o el equipo pueden confirmar si hay un cupo antes de que continúes con la inscripción.',
     exception: 'Las excepciones y situaciones particulares las revisa Luna personalmente. Desde el chat no puedo autorizar cambios de condiciones.',
