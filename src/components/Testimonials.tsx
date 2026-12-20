@@ -15,23 +15,34 @@ export function Testimonials() {
   const [selection, setSelection] = useState<Testimonial[] | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    fetch('/api/testimonials', { signal: controller.signal })
-      .then(response => response.ok ? response.json() : [])
-      .then(items => setSelection(Array.isArray(items) ? items : []))
+    async function read(url: string): Promise<Testimonial[]> {
+      const response = await fetch(url, {
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]),
+      });
+      if (!response.ok) throw new Error('No se pudieron cargar los testimonios');
+      const items = await response.json();
+      if (!Array.isArray(items)) throw new Error('Respuesta inesperada');
+      return items;
+    }
+    read('/api/testimonials')
+      .catch(error => {
+        if (controller.signal.aborted) throw error;
+        return read('/testimonios.json');
+      })
+      .then(items => { if (!controller.signal.aborted) setSelection(items); })
       .catch(() => { if (!controller.signal.aborted) setSelection([]); });
     return () => controller.abort();
   }, []);
 
   if (selection?.length) return <Carousel items={selection} />;
-  if (import.meta.env.DEV) return <Carousel key="demo" items={luna.testimonials} disclaimer={luna.testimonialDisclaimer} />;
   return <section id="testimonios" className="testimonials section-space">
     <p className="eyebrow">{luna.sections.testimonialsNote}</p>
     <h2>{luna.sections.testimonials}</h2>
-    <p role="status">{selection ? 'Pronto compartiremos las voces de la comunidad.' : 'Cargando testimonios…'}</p>
+    <p role="status">{selection ? 'En este momento no hay testimonios disponibles.' : 'Cargando testimonios…'}</p>
   </section>;
 }
 
-function Carousel({ items, disclaimer }: { items: readonly Testimonial[]; disclaimer?: string }) {
+function Carousel({ items }: { items: readonly Testimonial[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState<number | null>(null);
@@ -44,7 +55,7 @@ function Carousel({ items, disclaimer }: { items: readonly Testimonial[]; discla
 
   return <section id="testimonios" className="testimonials section-space" aria-labelledby="testimonials-title">
     <div className="section-heading"><p className="eyebrow">{luna.sections.testimonialsNote}</p><h2 id="testimonials-title">{luna.sections.testimonials}</h2></div>
-    <div className="testimonial-track" ref={track} tabIndex={0} aria-label={`${disclaimer ? 'Testimonios de ejemplo' : 'Testimonios de alumnas'}: desliza para explorar`} onScroll={() => {
+    <div className="testimonial-track" ref={track} tabIndex={0} aria-label="Testimonios de alumnas: desliza para explorar" onScroll={() => {
       const container = track.current;
       if (!container) return;
       const children = Array.from(container.children) as HTMLElement[];
@@ -58,6 +69,6 @@ function Carousel({ items, disclaimer }: { items: readonly Testimonial[]; discla
         <figcaption><ProfilePhoto {...item} /><span><strong>{item.name}</strong>{item.detail && <span>{item.detail}</span>}</span><Icon name="spark" size={22} /></figcaption>
       </figure>)}
     </div>
-    {items.length > 1 && <div className="carousel-controls"><p>{disclaimer}</p><div className="carousel-buttons"><button className="icon-button" aria-label={luna.ui.previous} onClick={() => goTo(active - 1)}><Icon name="chevron" size={15} style={{ transform: 'rotate(180deg)' }} /></button><span className="carousel-count" aria-live="polite">{active + 1} / {items.length}</span><button className="icon-button" aria-label={luna.ui.next} onClick={() => goTo(active + 1)}><Icon name="chevron" size={15} /></button></div></div>}
+    {items.length > 1 && <div className="carousel-controls"><div className="carousel-buttons"><button className="icon-button" aria-label={luna.ui.previous} onClick={() => goTo(active - 1)}><Icon name="chevron" size={15} style={{ transform: 'rotate(180deg)' }} /></button><span className="carousel-count" aria-live="polite">{active + 1} / {items.length}</span><button className="icon-button" aria-label={luna.ui.next} onClick={() => goTo(active + 1)}><Icon name="chevron" size={15} /></button></div></div>}
   </section>;
 }

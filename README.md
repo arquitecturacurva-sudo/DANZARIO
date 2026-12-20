@@ -51,7 +51,7 @@ El carrusel lee [Sheet1](https://docs.google.com/spreadsheets/d/1HmoyMNdt7aL3FzM
 
 El servidor devuelve el nombre completo, el texto y la miniatura de la foto, sin fechas. La hoja original admite lectura anónima con enlace. Verifica el consentimiento antes de publicar.
 
-Vite y Vercel sirven /api/testimonials desde api/testimonials.ts. Tras editar, recarga una vez actualizadas las cachés de Google y de la web. Solo el servidor de desarrollo muestra ejemplos si faltan datos.
+Vite y Vercel sirven /api/testimonials desde api/testimonials.ts. Tras editar, recarga una vez actualizadas las cachés de Google y de la web. La compilación genera testimonios.json con las filas públicas. Solo se consulta si falla la API. Para retirar un testimonio también del respaldo, vuelve a desplegar tras editar la hoja.
 
 ## Fotos y colores
 
