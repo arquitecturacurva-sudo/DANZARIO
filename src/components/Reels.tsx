@@ -28,7 +28,6 @@ export function Reels() {
       return <ExternalLink key={reel.slot} href={reel.href} className={`reel reel-${variant}`} aria-label={`${reel.title}, ver reel en Instagram`}>
         <Img src={cover} alt="" variant={variant} />
         <span className="reel-top"><Icon name="instagram" size={15} /><span>0{reel.slot}</span></span>
-        <span className="reel-play"><Icon name="play" size={20} /></span>
         <span className="reel-caption"><small>{reel.category}</small><strong>{reel.title}</strong></span>
       </ExternalLink>;
     })}</div>

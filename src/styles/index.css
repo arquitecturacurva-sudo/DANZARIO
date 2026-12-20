@@ -214,8 +214,6 @@ figcaption > svg { margin-left: auto; color: var(--pink); }
 .reel::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 15%, #111c); }
 .reel-top { position: absolute; top: 11px; inset-inline: 10px; display: flex; align-items: center; justify-content: space-between; }
 .reel-top > span { font-size: 8px; }
-.reel-play { position: absolute; top: 36%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--cream); border-radius: 50%; background: #1116; }
-.reel-play svg { width: 13px; margin-left: 2px; }
 .reel-caption { display: grid; gap: 7px; position: absolute; bottom: 15px; inset-inline: 10px; }
 .reel-caption small { font-size: 7px; letter-spacing: .7px; color: #ffd9ea; }
 .reel-caption strong { font: 500 italic 21px/1.1 var(--serif); max-width: 90px; }
