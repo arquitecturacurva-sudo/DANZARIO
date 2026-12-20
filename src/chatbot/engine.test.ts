@@ -11,12 +11,12 @@ import { limaDate, rateForPaymentDate, officialFormUrl } from './campaign.ts';
 const now = new Date('2026-11-28T17:00:00Z');
 const reply = (message: string) => resolveReply(message, activeCampaign, now);
 
-test('la bienvenida presenta el taller integral antes de preguntar y ofrece dos caminos', () => {
+test('la bienvenida presenta el taller integral antes de preguntar y ofrece tres caminos', () => {
   const greeting = luna.chat.greeting;
-  assert.ok(greeting.startsWith('¡Hola! 💗 Bienvenida al Taller Coreográfico.'));
+  assert.ok(greeting.startsWith('¡Hola! 💗 Bienvenida a SOLO MUJERES'));
   for (const topic of ['confianza', 'presencia', 'sensualidad', 'conexión contigo misma']) assert.ok(greeting.includes(topic));
   assert.ok(greeting.indexOf('confianza') < greeting.indexOf('Cuéntame'));
-  assert.deepEqual([...luna.chat.welcomeReplies], ['Conocer la experiencia', 'Quiero inscribirme']);
+  assert.deepEqual([...luna.chat.welcomeReplies], ['¿Qué es SOLO MUJERES?', '¿Qué horario es para mí?', 'Quiero inscribirme']);
 });
 
 test('las consultas de horarios y niveles muestran ambos turnos de enero de 2027', () => {
@@ -216,4 +216,28 @@ test('los cupos agotados no ofrecen reserva y el turno introductorio mantiene su
   }
   assert.equal(reply('Quiero inscribirme en All Levels Introductorio').action?.href, activeCampaign.formUrl);
   assert.match(reply('¿Es solo para mujeres?').text, /solo para mujeres/);
+});
+
+test('la guía de SOLO MUJERES orienta según experiencia y cupos', () => {
+  const about = reply(luna.chat.welcomeReplies[0]);
+  assert.match(about.text, /por y para mujeres/);
+  const guide = reply(about.suggestions![0]);
+  assert.equal(guide.suggestions?.length, 3);
+  const [start, resume, challenge] = guide.suggestions!.map(reply);
+  for (const result of [start, resume]) {
+    assert.match(result.text, /Introductorio.*7:30/);
+    assert.ok(result.suggestions?.includes('Quiero inscribirme'));
+  }
+  assert.match(challenge.text, /Retador.*8:30/);
+  assert.match(challenge.text, /SOLD OUT/);
+  assert.ok(!challenge.suggestions?.includes('Quiero inscribirme'));
+  assert.equal(challenge.action, undefined);
+});
+
+test('la guía respeta cambios de cupo y fin de campaña', () => {
+  const campaign = { ...activeCampaign, schedules: activeCampaign.schedules.map(slot => ({ ...slot, soldOut: false })) };
+  assert.doesNotMatch(resolveReply('Ya bailo', campaign, now).text, /SOLD OUT/);
+  const expired = resolveReply('¿Qué horario es para mí?', campaign, new Date('2027-02-03T12:00:00Z'));
+  assert.equal(expired.text, luna.chat.expiredCampaign);
+  assert.deepEqual(expired.suggestions, ['Hablar con Luna']);
 });

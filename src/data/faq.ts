@@ -6,6 +6,7 @@ export type FaqEntry = {
   id: string;
   keywords: readonly string[];
   answer: string;
+  suggestions?: readonly string[];
   context?: readonly string[];
   action?: 'whatsapp' | 'registration';
 };
@@ -31,6 +32,7 @@ export const permanentFaq: readonly FaqEntry[] = [
   { id: 'respect', keywords: ['respeto', 'convivencia', 'trato', 'ambiente'], answer: conditions.respect.text },
   { id: 'monthly-classes', keywords: ['cuantas clases', 'cuantas sesiones', 'seis clases', '6 clases', 'clases al mes', 'incluye la mensualidad'], answer: experience.monthlyClasses },
   { id: 'bring', keywords: ['que llevo', 'que llevar', 'debo llevar', 'necesito llevar', 'ropa', 'agua', 'vestimenta'], answer: experience.bring },
+  { id: 'about-solo', keywords: ['que es solo mujeres', 'que es el taller solo mujeres', 'cuentame sobre solo mujeres'], answer: luna.chat.aboutWorkshop, suggestions: ['¿Qué horario es para mí?', 'Quiero inscribirme', 'Hablar con Luna'] },
   { id: 'beginners', keywords: ['experiencia previa', 'nunca he bailado', 'nunca baile', 'no se bailar', 'sin experiencia', 'principiante', 'principiantes', 'necesito experiencia'], answer: experience.beginners },
   { id: 'beyond', keywords: ['ademas de bailar', 'mas alla', 'solo coreografias', 'solamente coreografias', 'solo aprender', 'que se trabaja', 'que puedo desarrollar', 'desarrollo personal'], answer: experience.beyond },
   ...experience.dimensions.map((dimension, index) => ({ id: `dimension-${index}`, keywords: dimension.keywords, answer: dimension.text })),
@@ -48,6 +50,25 @@ export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
   const campaignAnswer = (answer: string) => expired ? luna.chat.expiredCampaign : answer;
   const scheduleAnswer = campaignAnswer(`${campaign.label}\n${campaignSchedule(campaign)}\n\nInicio: ${campaign.startLabel}. ${experience.monthlyClasses}`);
   const july = luna.julyWorkshop;
+  const guide: FaqEntry[] = [
+    { id: 'choose', keywords: ['que horario es para mi', 'que horario me recomiendas', 'como elegir mi horario', 'como elegir tu horario', 'que horario elegir', 'que nivel me recomiendas', 'que turno me conviene', 'cual es mi horario ideal'],
+      answer: campaignAnswer('Ambos horarios son All Levels. Puedes aprender a tu ritmo en los dos. ¿Qué describe mejor tu momento con el baile?'),
+      suggestions: expired ? ['Hablar con Luna'] : ['Estoy empezando', 'Estoy retomando', 'Ya bailo y busco retos'] },
+  ];
+  for (const [id, keywords, reason] of [
+    ['introductorio', ['estoy empezando', 'recien empiezo', 'soy nueva', 'es mi primera vez'], 'Podrás familiarizarte con los movimientos, construir una base y ganar confianza paso a paso.'],
+    ['introductorio', ['estoy retomando', 'quiero retomar', 'vuelvo a bailar', 'estoy regresando'], 'Podrás recuperar la confianza y volver a conectar con el movimiento a tu ritmo. Luna adapta el trabajo a las necesidades del grupo.'],
+    ['retador', ['ya bailo', 'soy alumna actual', 'busco retos', 'busco nuevos retos', 'llevo tiempo bailando'], 'Explorarás coreografías con cambios de energía y nuevos desafíos de interpretación, musicalidad y movimiento.'],
+  ] as const) {
+    const slot = campaign.schedules.find(item => item.id === id);
+    const full = slot?.soldOut;
+    const status = full ? 'Este turno está agotado (SOLD OUT). Puedes preguntarle a Luna por próximas fechas.' : 'Confirma el cupo con Luna antes de inscribirte.';
+    guide.push({
+      id: keywords[0], keywords,
+      answer: campaignAnswer(slot ? `Por lo que me cuentas, te recomiendo ${slot.level} (${slot.time}).\n\n${reason}\n\n${status}` : scheduleAnswer),
+      suggestions: expired ? ['Hablar con Luna'] : full || !slot ? ['Hablar con Luna', 'Horarios'] : ['Hablar con Luna', 'Quiero inscribirme', 'Horarios'],
+    });
+  }
   const routing: readonly FaqEntry[] = [
     { id: 'payment-status', keywords: ['ya pague', 'ya hice el pago', 'pago verificado', 'mi pago', 'confirmada', 'confirmado', 'confirmacion', 'ya envie', 'ya adjunte', 'verificar pago', 'verifica mi pago'], answer: luna.chat.paymentStatus, action: 'whatsapp' },
     { id: 'july', keywords: ['julio'], answer: `${luna.chat.julyPrefix} ${july.schedule}. ${july.priceLabel}: ${july.price}. ${luna.chat.julyReminder}`, action: 'whatsapp' },
@@ -59,6 +80,7 @@ export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
     { id: 'drop-in-price', keywords: prices, context: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: luna.chat.dropInPrice, action: 'whatsapp' },
     { id: 'drop-in', keywords: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: `${luna.dropIn.description} ${luna.dropIn.participation}`, action: 'whatsapp' },
     ...permanentFaq.filter((entry) => ['private', 'inside'].includes(entry.id)),
+    ...guide,
     { id: 'price-deadline', keywords: ['pagar despues', 'pago despues', 'mantener el precio', 'mantener precio', 'fuera de preventa', 'guardar la preventa'], answer: campaignAnswer(luna.chat.priceRule), action: 'whatsapp' },
     { id: 'price', keywords: prices, answer: campaignAnswer(`${campaignPrices(campaign)}\n\n${luna.chat.priceRule}`), action: 'whatsapp' },
     { id: 'payment-deadline', keywords: ['pago', 'pagar', 'pagos'], context: ['cuando', 'plazo', 'limite', 'antes', 'fecha'], answer: campaignAnswer(`${conditions.payment.text} ${luna.chat.priceRule}`), action: 'whatsapp' },

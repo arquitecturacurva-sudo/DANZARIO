@@ -4,7 +4,7 @@ import type { Campaign } from '../data/campaign.ts';
 import { luna, whatsappUrl } from '../data/luna.ts';
 import { officialFormUrl } from './campaign.ts';
 
-export type Reply = { text: string; action?: { label: string; href: string; kind?: 'whatsapp' | 'form' } };
+export type Reply = { text: string; suggestions?: readonly string[]; action?: { label: string; href: string; kind?: 'whatsapp' | 'form' } };
 
 const normalize = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9:/]+/g, ' ').trim();
 
@@ -24,6 +24,7 @@ export function resolveReply(message: string, campaign: Campaign = activeCampaig
   }
   const needsHandoff = !match || match.action === 'whatsapp';
   return {
+    ...(match?.suggestions && { suggestions: match.suggestions }),
     text: match?.answer ?? luna.chat.fallback,
     ...(needsHandoff ? {
       action: { label: luna.chat.whatsappCta, href: whatsappUrl('Hola, Luna. Vengo de tu página y quisiera consultar sobre el taller o mi inscripción.'), kind: 'whatsapp' },
