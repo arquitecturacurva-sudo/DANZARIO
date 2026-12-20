@@ -38,7 +38,7 @@ export const permanentFaq: readonly FaqEntry[] = [
   ...experience.dimensions.map((dimension, index) => ({ id: `dimension-${index}`, keywords: dimension.keywords, answer: dimension.text })),
   { id: 'experience', keywords: ['conocer la experiencia', 'la experiencia', 'que es el taller', 'en que consiste', 'propuesta', 'integral', 'que ofrecen'], answer: `${experience.overview}\n\n${experience.beyond}` },
   { id: 'private', keywords: ['privada', 'privadas', 'privado', 'privados'], answer: luna.chat.privateReply, action: 'whatsapp' },
-  { id: 'future-service', keywords: ['uno a uno coaching', 'uno a uno', '1 a 1', '1:1'], answer: luna.chat.futureService },
+  { id: 'future-service', keywords: ['uno a uno', '1 a 1', '1:1'], context: ['coaching'], answer: luna.chat.futureService },
   { id: 'inside', keywords: ['inside session', 'inside', 'insight session', 'coaching'], answer: luna.chat.insideReply, action: 'whatsapp' },
   { id: 'terms', keywords: ['condiciones', 'terminos', 'reglas', 'politicas', 'politica'], answer: luna.chat.termsSummary, action: 'whatsapp' },
   { id: 'hello', keywords: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches'], answer: luna.chat.greeting },
@@ -69,17 +69,22 @@ export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
       suggestions: expired ? ['Hablar con Luna'] : full || !slot ? ['Hablar con Luna', 'Horarios'] : ['Hablar con Luna', 'Quiero inscribirme', 'Horarios'],
     });
   }
+  const privateWords = ['privada', 'privadas', 'privado', 'privados'];
+  const individualWords = ['clase particular', 'clases particulares', 'particulares', 'uno a uno', '1 a 1', '1:1', 'proceso mensual'];
+  const availability = luna.individualClass.soldOut ? ' Los cupos de clases particulares están agotados.' : '';
   const routing: readonly FaqEntry[] = [
     { id: 'payment-status', keywords: ['ya pague', 'ya hice el pago', 'pago verificado', 'mi pago', 'confirmada', 'confirmado', 'confirmacion', 'ya envie', 'ya adjunte', 'verificar pago', 'verifica mi pago'], answer: luna.chat.paymentStatus, action: 'whatsapp' },
     { id: 'july', keywords: ['julio'], answer: `${luna.chat.julyPrefix} ${july.schedule}. ${july.priceLabel}: ${july.price}. ${luna.chat.julyReminder}`, action: 'whatsapp' },
     { id: 'historical', keywords: ['oct dic', 'octubre', 'cierre de ano', 'taller de 2026'], answer: luna.chat.historicalCampaign, action: 'whatsapp' },
-    { id: 'individual', keywords: ['clase particular', 'clases particulares', 'particulares'], answer: luna.individualClass.soldOut ? 'Las clases particulares tienen todos los cupos agotados.' : 'Consulta con Luna los horarios de clases particulares.', action: luna.individualClass.soldOut ? undefined : 'whatsapp' },
+    { id: 'compare-classes', keywords: privateWords, context: ['particular', 'particulares'], answer: luna.chat.classComparison + availability, suggestions: ['Clases privadas', 'Clases particulares'] },
+    { id: 'private-price', keywords: prices, context: [...privateWords, 'personal', 'personales'], answer: luna.chat.privatePrice, action: 'whatsapp' },
+    ...permanentFaq.filter(entry => entry.id === 'private'),
+    { id: 'individual', keywords: individualWords, answer: luna.chat.individualReply + availability, action: luna.individualClass.soldOut ? undefined : 'whatsapp', suggestions: ['Clases privadas', 'Hablar con Luna'] },
     { id: 'women', keywords: ['solo mujeres', 'solo para mujeres', 'hombres', 'varones'], answer: 'El Taller Coreográfico es solo para mujeres.' },
     { id: 'inside-price', keywords: prices, context: ['inside', 'insight', 'coaching'], answer: luna.chat.insidePrice, action: 'whatsapp' },
-    { id: 'private-price', keywords: prices, context: ['privada', 'privadas', 'privado', 'privados', 'personal', 'personales'], answer: luna.chat.privatePrice, action: 'whatsapp' },
     { id: 'drop-in-price', keywords: prices, context: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: luna.chat.dropInPrice, action: 'whatsapp' },
     { id: 'drop-in', keywords: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: `${luna.dropIn.description} ${luna.dropIn.participation}`, action: 'whatsapp' },
-    ...permanentFaq.filter((entry) => ['private', 'inside'].includes(entry.id)),
+    ...permanentFaq.filter(entry => entry.id === 'inside'),
     ...guide,
     { id: 'price-deadline', keywords: ['pagar despues', 'pago despues', 'mantener el precio', 'mantener precio', 'fuera de preventa', 'guardar la preventa'], answer: campaignAnswer(luna.chat.priceRule), action: 'whatsapp' },
     { id: 'price', keywords: prices, answer: campaignAnswer(`${campaignPrices(campaign)}\n\n${luna.chat.priceRule}`), action: 'whatsapp' },
