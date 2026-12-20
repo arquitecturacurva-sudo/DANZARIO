@@ -14,6 +14,7 @@ export function Chatbot() {
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<Message[]>([{ id: 0, role: 'assistant', text: luna.chat.greeting }]);
+  const choices = messages.filter(message => message.role === 'assistant').at(-1);
   const dialog = useRef<HTMLDialogElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -86,8 +87,8 @@ export function Chatbot() {
           </div>)}
           {pending ? <div className="typing-indicator" role="status"><span /><span /><span /><span className="sr-only">{luna.chat.typing}</span></div> : null}
         </div>
-        <div className="quick-replies" aria-label="Preguntas frecuentes">
-          {(messages.length === 1 ? luna.chat.welcomeReplies : luna.chat.quickReplies).map((label) => <button className="ohf-chip" key={label} onClick={() => void send(label)} aria-disabled={pending}>{label}</button>)}
+        <div key={choices?.id} className="quick-replies" aria-label="Preguntas frecuentes">
+          {(choices?.suggestions ?? (choices?.id === 0 ? luna.chat.welcomeReplies : luna.chat.quickReplies)).map((label) => <button className="ohf-chip" key={label} onClick={() => void send(label)} aria-disabled={pending}>{label}</button>)}
         </div>
         <form className="chat-form" onSubmit={onSubmit}>
           <label className="sr-only" htmlFor="chat-input">{luna.chat.placeholder}</label>
