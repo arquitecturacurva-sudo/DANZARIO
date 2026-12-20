@@ -41,9 +41,17 @@ Servicios actuales: Taller Coreográfico · Verano 2027 (con «Bailar, sentir, c
 
 El chatbot presenta primero el Taller y ofrece «Conocer la experiencia» o «Quiero inscribirme». Los seis pasos compartidos por la página y el chat están en `luna.enrollment.steps`: completar datos, indicar participación previa, elegir horario, revisar la información de pago, pagar y adjuntar el comprobante en el formulario, y aceptar los términos. La inscripción se confirma tras verificar el pago. No pide datos personales, médicos ni archivos por chat, ni comprueba pagos o reserva vacantes. **La inscripción abre el formulario oficial de 2027** configurado en `activeCampaign.formUrl`, con el enlace actualizado que termina en `viewform?usp=header`. Luna sigue atendiendo dudas y casos particulares. Para cambiar el formulario, sustituye esa URL HTTPS; si se deja `null`, el chat vuelve a derivar a Luna. No reutilices el formulario histórico de julio para enero.
 
-Los testimonios y las miniaturas están identificados como ejemplos. El carrusel de testimonios admite un número variable de entradas, foto opcional (`image`) y expansión de textos largos; el contador usa el número real de entradas. La selección real se realizará desde Google Sheets al recibir el enlace. Los reels apuntan al perfil de Instagram; reemplaza los enlaces por URLs de reels reales si corresponde. La conversación solo vive en memoria y se pierde al recargar.
+Las miniaturas son ejemplos. Los reels apuntan al perfil de Instagram; reemplaza los enlaces por URLs de reels reales si corresponde. La conversación solo vive en memoria y se pierde al recargar.
 
-La sección de colaboraciones tiene un contacto específico para marcas, workshops, eventos y producciones. «Bailamos sin fronteras» está preparada por separado y se muestra al configurar el enlace directo de suscripción en `luna.instagramSubscription`; no se sustituye por el perfil general. La selección de testimonios reales queda pendiente de recibir la hoja de respuestas de Google Sheets y las fotos autorizadas.
+La sección de colaboraciones tiene un contacto específico para marcas, workshops, eventos y producciones. «Bailamos sin fronteras» está preparada por separado y se muestra al configurar el enlace directo de suscripción en `luna.instagramSubscription`; no se sustituye por el perfil general.
+
+### Testimonios
+
+El carrusel lee [Sheet1](https://docs.google.com/spreadsheets/d/1HmoyMNdt7aL3FzMUGehBCieaK0qwcpRGthqfIG8Dgz8/edit#gid=0) directamente. Conserva las preguntas de C2 y D2. Las filas 3 a 8 definen el orden. Cada fila necesita nombre en C y testimonio en D. Las filas incompletas y las respuestas posteriores quedan fuera. Revisa la selección si ordenas o insertas filas.
+
+El servidor devuelve solo el primer nombre y el texto, sin fechas ni apellidos. La hoja original admite lectura anónima con enlace. Verifica el consentimiento antes de publicar.
+
+Vite y Vercel sirven /api/testimonials desde api/testimonials.ts. Tras editar, recarga una vez actualizadas las cachés de Google y de la web. Solo el servidor de desarrollo muestra ejemplos si faltan datos.
 
 ## Fotos y colores
 
