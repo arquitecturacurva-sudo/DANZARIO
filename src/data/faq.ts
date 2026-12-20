@@ -52,6 +52,8 @@ export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
     { id: 'payment-status', keywords: ['ya pague', 'ya hice el pago', 'pago verificado', 'mi pago', 'confirmada', 'confirmado', 'confirmacion', 'ya envie', 'ya adjunte', 'verificar pago', 'verifica mi pago'], answer: luna.chat.paymentStatus, action: 'whatsapp' },
     { id: 'july', keywords: ['julio'], answer: `${luna.chat.julyPrefix} ${july.schedule}. ${july.priceLabel}: ${july.price}. ${luna.chat.julyReminder}`, action: 'whatsapp' },
     { id: 'historical', keywords: ['oct dic', 'octubre', 'cierre de ano', 'taller de 2026'], answer: luna.chat.historicalCampaign, action: 'whatsapp' },
+    { id: 'individual', keywords: ['clase particular', 'clases particulares', 'particulares'], answer: luna.individualClass.soldOut ? 'Las clases particulares tienen todos los cupos agotados.' : 'Consulta con Luna los horarios de clases particulares.', action: luna.individualClass.soldOut ? undefined : 'whatsapp' },
+    { id: 'women', keywords: ['solo mujeres', 'solo para mujeres', 'hombres', 'varones'], answer: 'El Taller Coreográfico es solo para mujeres.' },
     { id: 'inside-price', keywords: prices, context: ['inside', 'insight', 'coaching'], answer: luna.chat.insidePrice, action: 'whatsapp' },
     { id: 'private-price', keywords: prices, context: ['privada', 'privadas', 'privado', 'privados', 'personal', 'personales'], answer: luna.chat.privatePrice, action: 'whatsapp' },
     { id: 'drop-in-price', keywords: prices, context: ['suelta', 'sueltas', '22/11', '22 de noviembre', 'miraflores'], answer: luna.chat.dropInPrice, action: 'whatsapp' },
@@ -60,6 +62,9 @@ export function getFaq(campaign: Campaign, now: Date): readonly FaqEntry[] {
     { id: 'price-deadline', keywords: ['pagar despues', 'pago despues', 'mantener el precio', 'mantener precio', 'fuera de preventa', 'guardar la preventa'], answer: campaignAnswer(luna.chat.priceRule), action: 'whatsapp' },
     { id: 'price', keywords: prices, answer: campaignAnswer(`${campaignPrices(campaign)}\n\n${luna.chat.priceRule}`), action: 'whatsapp' },
     { id: 'payment-deadline', keywords: ['pago', 'pagar', 'pagos'], context: ['cuando', 'plazo', 'limite', 'antes', 'fecha'], answer: campaignAnswer(`${conditions.payment.text} ${luna.chat.priceRule}`), action: 'whatsapp' },
+    ...campaign.schedules.filter(slot => slot.soldOut).map(slot => ({
+      id: 'full-' + slot.id, keywords: [slot.id, slot.level, slot.time, ...(slot.id === 'retador' ? ['retadora', 'segundo horario', '20:30', '8:30 a 9:30', 'las 8:30', '9:30', '21:30'] : [])], answer: scheduleAnswer,
+    })),
     { id: 'registration', keywords: ['inscribirme', 'inscribir', 'inscripcion', 'inscripciones', 'formulario', 'formularios', 'reservar', 'reserva', 'reservas', 'renovar', 'quiero participar', 'quiero ir', 'quiero entrar', 'como me anoto', 'yape', 'plin', 'comprobante', 'adjuntar', 'datos personales', 'datos de pago', 'numero de pago', 'como pagar', 'como pago', 'pago', 'pagos', 'pagar'], answer: campaignAnswer(luna.chat.enrollmentForm), action: expired ? 'whatsapp' : 'registration' },
     { id: 'location', keywords: locations, answer: campaignAnswer(`${campaign.name}: ${campaign.venue}, ${campaign.address}.`) },
     { id: 'schedule', keywords: [...schedules, 'segundo horario', 'otro horario', 'otros horarios', 'otra hora', 'nivel', 'niveles', 'all levels', 'introductorio', 'introductoria', 'retador', 'retadora', '7:30', '8:30', '9:30', '19:30', '20:30', '21:30'], answer: scheduleAnswer },

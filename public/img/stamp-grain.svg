@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="42">
+  <filter id="grain">
+    <feTurbulence baseFrequency=".46" numOctaves="3" seed="13"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  6 0 0 0 -4.1"/>
+  </filter>
+  <rect width="120" height="42" filter="url(#grain)"/>
+</svg>

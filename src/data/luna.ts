@@ -19,7 +19,7 @@ export const luna = {
   initials: 'LC',
   handle: '@lunacarrascov',
   location: 'Lima, Perú',
-  roles: 'Bailarina | Creadora | Crecimiento personal',
+  roles: ['Bailarina | Profesora | Coreógrafa', 'Wellness coach | Creadora de contenido'],
   tagline: 'Muévete. Conecta. Brilla.',
   quote: 'Te ayudo a conectar con tu potencial y atreverte a ser más tú.',
   welcome: 'Un espacio para bailar y volver a ti.',
@@ -31,7 +31,7 @@ export const luna = {
   visual: {
     firstName: 'LUNA', lastName: 'Carrasco', label: 'BAILA · EXPLORA · CONECTA',
     handwritten: 'Más movimiento.\nMás tú.', strip: ['BAILAR', 'CRECER', 'SENTIR', 'SER TÚ'],
-    workshopKicker: 'TU PRÓXIMA VERSIÓN', workshopTitle: 'Taller', workshopAccent: 'Coreográfico',
+    workshopKicker: 'TU PRÓXIMA VERSIÓN', workshopTitle: 'SOLO MUJERES', workshopAccent: 'Taller Coreográfico',
     monthlyClasses: '6 clases al mes', women: 'UN ESPACIO PARA NOSOTRAS',
     experienceLabel: 'MUCHO MÁS QUE UNA COREOGRAFÍA', experienceTitle: 'Baila para ti.',
     experienceCopy: 'Confianza, presencia, sensualidad y conexión. Un espacio para explorar tu expresión y crecer juntas, a tu propio ritmo.',
@@ -49,9 +49,9 @@ export const luna = {
     manifesto: 'Bailar, sentir, crecer, ser tú.', description: workshopDescription,
     artTitle: 'SEXY', artSubtitle: 'DANCE', artNote: 'EXPRÉSATE SIN LÍMITES',
     months: activeCampaign.label, start: activeCampaign.startLabel, startLabel: 'Inicio',
-    days: activeCampaign.days, schedules: activeCampaign.schedules, schedulesLabel: 'Horarios disponibles', artYear: activeCampaign.startsOn.slice(0, 4),
+    days: activeCampaign.days, schedules: activeCampaign.schedules, schedulesLabel: 'Horarios del taller', artYear: activeCampaign.startsOn.slice(0, 4),
     level: 'Todos los niveles', address: `${activeCampaign.venue}, ${activeCampaign.address}`,
-    badge: 'Disponibilidad por confirmar con Luna', cta: 'Consultar inscripción',
+    badge: 'Consulta con Luna los cupos del turno disponible', cta: 'Consultar inscripción',
     message: `Hola, Luna. Me interesa ${activeCampaign.name}. ¿Me compartes el formulario oficial y confirmas la disponibilidad y la tarifa que me corresponde?`,
   },
   experience: {
@@ -127,7 +127,12 @@ export const luna = {
     participation: 'Consulta con Luna la próxima fecha, la sede y la disponibilidad para participar.', cta: 'Consultar próximas clases',
     message: 'Hola, Luna. Me interesan las próximas clases sueltas. ¿Me compartes fechas, precio y disponibilidad?',
   },
+  individualClass: {
+    title: 'Clases particulares', soldOut: true,
+    message: 'Hola, Luna. Quisiera consultar los horarios de clases particulares.',
+  },
   privateClass: {
+    soldOut: false,
     title: 'Clases privadas', description: 'Un espacio de baile adaptado a tus objetivos, para trabajar lo que quieres desarrollar y avanzar a tu ritmo.',
     reservation: 'Escríbele a Luna para consultar disponibilidad y reservar tu clase.', cta: 'Consultar y reservar',
     message: 'Hola, Luna. Quisiera coordinar una clase privada. ¿Me compartes disponibilidad, lugar y precio?',

@@ -26,7 +26,7 @@ export function campaignPrices(campaign: Campaign): string {
 }
 
 export function campaignSchedule(campaign: Campaign): string {
-  return `${campaign.days}:\n${campaign.schedules.map((slot) => `${slot.time} — ${slot.level}.`).join('\n')}`;
+  return `${campaign.days}:\n${campaign.schedules.map((slot) => `${slot.time} — ${slot.level}${slot.soldOut ? ' (SOLD OUT)' : ''}.`).join('\n')}`;
 }
 
 export function officialFormUrl(campaign: Campaign): string | null {

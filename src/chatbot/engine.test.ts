@@ -127,7 +127,7 @@ test('la campaña activa enlaza al formulario oficial de 2027 sin ofrecer el for
 });
 
 test('la inscripción explica los seis pasos y elegir un nivel no oculta el formulario', () => {
-  for (const question of ['Quiero inscribirme', 'Quiero inscribirme en All Levels Introductorio', 'Formulario del horario retador']) {
+  for (const question of ['Quiero inscribirme', 'Quiero inscribirme en All Levels Introductorio']) {
     const answer = reply(question);
     assert.equal(answer.action?.href, activeCampaign.formUrl, question);
     for (const step of luna.enrollment.steps) assert.ok(answer.text.includes(step), question);
@@ -206,4 +206,14 @@ test('el build no contiene el número de pago privado', { skip: !readdirSync('.'
 
 test('getReply mantiene su contrato asíncrono', async () => {
   assert.equal((await getReply('Conocer la experiencia')).text, reply('Conocer la experiencia').text);
+});
+
+test('los cupos agotados no ofrecen reserva y el turno introductorio mantiene su formulario', () => {
+  for (const question of ['Formulario del horario retador', 'Reservar clases particulares']) {
+    const answer = reply(question);
+    assert.match(answer.text, /SOLD OUT|agotados/);
+    assert.equal(answer.action, undefined);
+  }
+  assert.equal(reply('Quiero inscribirme en All Levels Introductorio').action?.href, activeCampaign.formUrl);
+  assert.match(reply('¿Es solo para mujeres?').text, /solo para mujeres/);
 });
