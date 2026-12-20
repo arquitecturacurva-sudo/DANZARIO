@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { luna, type Testimonial } from '../data/luna';
 import { Icon } from './Icon';
-import { Img } from './Img';
+
+function ProfilePhoto({ image, initials }: Testimonial) {
+  const [failed, setFailed] = useState<string>();
+  return <span className="testimonial-avatar" aria-hidden="true">
+    {image && image !== failed
+      ? <img src={image} alt="" width="44" height="44" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(image)} />
+      : <span>{initials}</span>}
+  </span>;
+}
 
 export function Testimonials() {
   const [selection, setSelection] = useState<Testimonial[] | null>(null);
@@ -47,7 +55,7 @@ function Carousel({ items, disclaimer }: { items: readonly Testimonial[]; discla
         <span className="quote-mark" aria-hidden="true">“</span>
         <blockquote id={`testimonial-quote-${index}`} className={item.quote.length > 220 && expanded !== index ? 'quote-collapsed' : undefined}>{item.quote}</blockquote>
         {item.quote.length > 220 ? <button className="testimonial-read-more" aria-expanded={expanded === index} aria-controls={`testimonial-quote-${index}`} aria-label={`${expanded === index ? 'Contraer' : 'Leer'} testimonio de ${item.name}`} onClick={() => setExpanded(expanded === index ? null : index)}>{expanded === index ? 'Ver menos' : 'Leer completo'}<Icon name="chevron" size={12} /></button> : null}
-        <figcaption>{item.image ? <Img className="testimonial-photo" src={item.image} alt="" /> : <span className="testimonial-avatar">{item.initials}</span>}<span><strong>{item.name}</strong>{item.detail && <span>{item.detail}</span>}</span><Icon name="spark" size={22} /></figcaption>
+        <figcaption><ProfilePhoto {...item} /><span><strong>{item.name}</strong>{item.detail && <span>{item.detail}</span>}</span><Icon name="spark" size={22} /></figcaption>
       </figure>)}
     </div>
     {items.length > 1 && <div className="carousel-controls"><p>{disclaimer}</p><div className="carousel-buttons"><button className="icon-button" aria-label={luna.ui.previous} onClick={() => goTo(active - 1)}><Icon name="chevron" size={15} style={{ transform: 'rotate(180deg)' }} /></button><span className="carousel-count" aria-live="polite">{active + 1} / {items.length}</span><button className="icon-button" aria-label={luna.ui.next} onClick={() => goTo(active + 1)}><Icon name="chevron" size={15} /></button></div></div>}

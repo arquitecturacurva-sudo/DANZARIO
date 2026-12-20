@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
-const sheet = 'https://docs.google.com/spreadsheets/d/1HmoyMNdt7aL3FzMUGehBCieaK0qwcpRGthqfIG8Dgz8/gviz/tq?tqx=out:csv&gid=0&headers=1&range=C2:D8';
+const sheet = 'https://docs.google.com/spreadsheets/d/1HmoyMNdt7aL3FzMUGehBCieaK0qwcpRGthqfIG8Dgz8/gviz/tq?tqx=out:csv&gid=0&headers=1&range=C2:E8';
 
 // A quoted cell may contain commas, escaped quotes or several paragraphs.
 function csvRows(csv: string) {
@@ -26,15 +26,19 @@ function csvRows(csv: string) {
   return quoted ? [] : rows;
 }
 
-// Only the six selected rows are eligible. Never send surnames to the browser.
+function profilePhoto(link = '') {
+  const id = link.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)(?:[/?#]|$)/)?.[1];
+  return id ? 'https://lh3.googleusercontent.com/d/' + id + '=s192-c' : undefined;
+}
 export function selectedTestimonials(csv: string) {
   const [headers, ...rows] = csvRows(csv);
   if (!headers?.[0]?.startsWith('Nombre de la que escribe') ||
       !headers[1]?.includes('lo más bonito que te ha aportado este espacio')) return [];
-  return rows.slice(0, 6).flatMap(([fullName, quote]) => {
+  return rows.slice(0, 6).flatMap(([fullName, quote, link]) => {
     if (!fullName || !quote) return [];
-    const name = fullName.split(/\s+/)[0];
-    return [{ name, initials: Array.from(name)[0].toUpperCase(), quote, detail: '' }];
+    const parts = fullName.split(/\s+/);
+    const initials = parts.slice(0, 2).map(part => Array.from(part)[0]).join('').toUpperCase();
+    return [{ name: parts.join(' '), initials, quote, detail: '', image: profilePhoto(link) }];
   });
 }
 

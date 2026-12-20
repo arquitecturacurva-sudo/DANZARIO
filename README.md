@@ -47,9 +47,9 @@ La sección de colaboraciones tiene un contacto específico para marcas, worksho
 
 ### Testimonios
 
-El carrusel lee [Sheet1](https://docs.google.com/spreadsheets/d/1HmoyMNdt7aL3FzMUGehBCieaK0qwcpRGthqfIG8Dgz8/edit#gid=0) directamente. Conserva las preguntas de C2 y D2. Las filas 3 a 8 definen el orden. Cada fila necesita nombre en C y testimonio en D. Las filas incompletas y las respuestas posteriores quedan fuera. Revisa la selección si ordenas o insertas filas.
+El carrusel lee [Sheet1](https://docs.google.com/spreadsheets/d/1HmoyMNdt7aL3FzMUGehBCieaK0qwcpRGthqfIG8Dgz8/edit#gid=0) directamente. Conserva las preguntas de C2 y D2. Las filas 3 a 8 definen el orden. Cada fila necesita nombre y apellido en C, testimonio en D y, opcionalmente, enlace de archivo de Google Drive en E. La foto debe admitir lectura con enlace. Si falta o falla, se muestran las iniciales. Las filas incompletas y las respuestas posteriores quedan fuera. Revisa la selección si ordenas o insertas filas.
 
-El servidor devuelve solo el primer nombre y el texto, sin fechas ni apellidos. La hoja original admite lectura anónima con enlace. Verifica el consentimiento antes de publicar.
+El servidor devuelve el nombre completo, el texto y la miniatura de la foto, sin fechas. La hoja original admite lectura anónima con enlace. Verifica el consentimiento antes de publicar.
 
 Vite y Vercel sirven /api/testimonials desde api/testimonials.ts. Tras editar, recarga una vez actualizadas las cachés de Google y de la web. Solo el servidor de desarrollo muestra ejemplos si faltan datos.
 
