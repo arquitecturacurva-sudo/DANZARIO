@@ -6,8 +6,6 @@ import { Icon } from './components/Icon';
 import { Img } from './components/Img';
 import { Testimonials } from './components/Testimonials';
 import { EnrollmentInfo } from './components/EnrollmentInfo';
-import { activeCampaign } from './data/campaign';
-import { officialFormUrl } from './chatbot/campaign';
 
 function SoldOut() {
   return <button type="button" disabled className="sold-stamp" aria-label="Sold out, cupos agotados">SOLD OUT</button>;
@@ -30,7 +28,6 @@ function ClassCard({ service }: { service: typeof luna.privateClass | typeof lun
 
 export default function App() {
   const workshopFull = luna.workshop.schedules.every(slot => slot.soldOut);
-  const registrationUrl = officialFormUrl(activeCampaign) ?? whatsappUrl(luna.workshop.message);
   return <div className="ohf luna-theme">
     <a className="skip-link" href="#clases">{luna.ui.skip}</a>
     <div className="site-shell">
@@ -69,10 +66,7 @@ export default function App() {
               <h3>{luna.workshop.title}</h3><p className="workshop-manifesto">{luna.workshop.manifesto}</p><p className="workshop-description">{luna.workshop.description}</p>
               <ul className="class-details"><li><Icon name="calendar" size={16} />{luna.workshop.startLabel} {luna.workshop.start}</li><li><Icon name="clock" size={16} />{luna.workshop.days} · {luna.visual.monthlyClasses}</li><li><Icon name="pin" size={16} />{luna.workshop.address}</li></ul>
               <div className="workshop-schedules"><p className="eyebrow">{luna.workshop.schedulesLabel}</p><ul>{luna.workshop.schedules.map((slot) => <li key={slot.id}><strong>{slot.time}</strong><span>{slot.level}</span>{slot.soldOut && <SoldOut />}</li>)}</ul></div>
-              {workshopFull ? <SoldOut /> : <>
-              <div className="soldout"><span />{luna.workshop.badge}</div>
-              <ExternalLink href={registrationUrl} className="ohf-btn-accent button button-primary">{officialFormUrl(activeCampaign) ? luna.chat.formCta : luna.workshop.cta}<Icon name="arrow" size={17} /></ExternalLink>
-              </>}
+              {workshopFull ? <SoldOut /> : <div className="soldout"><span />{luna.workshop.badge}</div>}
               <EnrollmentInfo />
             </div>
           </article>

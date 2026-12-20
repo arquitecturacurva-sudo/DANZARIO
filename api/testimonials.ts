@@ -1,4 +1,4 @@
-import { csvRows, driveImage } from './_sheets.ts';
+import { csvRows, driveImage } from '../lib/sheets.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const sheet = 'https://docs.google.com/spreadsheets/d/1HmoyMNdt7aL3FzMUGehBCieaK0qwcpRGthqfIG8Dgz8/gviz/tq?tqx=out:csv&gid=0&headers=1&range=C2:E8';
@@ -18,15 +18,19 @@ export function selectedTestimonials(csv: string) {
 // Keep the Google request server-side so the carousel does not depend on CORS.
 export default async function testimonials(_req: IncomingMessage, res: ServerResponse) {
   try {
-    const response = await fetch(sheet, { signal: AbortSignal.timeout(6000) });
-    if (!response.ok || !response.headers.get('content-type')?.includes('text/csv')) {
-      throw new Error('Hoja no disponible');
-    }
-    const items = selectedTestimonials(await response.text());
+    const items = await loadTestimonials();
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=120');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.end(JSON.stringify(items));
   } catch {
     res.writeHead(503).end();
   }
+}
+
+export async function loadTestimonials() {
+  const response = await fetch(sheet, { signal: AbortSignal.timeout(6000) });
+  if (!response.ok || !response.headers.get('content-type')?.includes('text/csv')) {
+    throw new Error('Hoja no disponible');
+  }
+  return selectedTestimonials(await response.text());
 }

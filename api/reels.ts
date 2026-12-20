@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { csvRows, driveImage } from './_sheets.ts';
+import { csvRows, driveImage } from '../lib/sheets.js';
 
 const sheet = 'https://docs.google.com/spreadsheets/d/1Sz00iAdIVZLkQwZak8YP_wsPaeg93dsIGmkSwMwO-J4/gviz/tq?tqx=out:csv&gid=1808363735&headers=1&range=A1:E4';
 

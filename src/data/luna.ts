@@ -139,12 +139,6 @@ export const luna = {
     ideal: 'quieres regalarte un momento para bailar a tu manera.',
     message: 'Hola, Luna. Quisiera reservar una clase privada de una sola sesión. ¿Me compartes disponibilidad, lugar y precio?',
   },
-  testimonials: [
-    { name: 'Alumna 01', initials: 'A', quote: 'Llegué buscando aprender una coreografía y encontré un espacio para soltarme y confiar en mí.', detail: 'Taller coreográfico' },
-    { name: 'Alumna 02', initials: 'M', quote: 'Poder moverme a mi ritmo y sin compararme hizo que disfrutara muchísimo más el proceso.', detail: 'Clases personales' },
-    { name: 'Alumna 03', initials: 'V', quote: 'Me llevo las ganas de seguir bailando y de atreverme un poquito más cada día.', detail: 'Clase suelta' },
-  ] as readonly Testimonial[],
-  testimonialDisclaimer: 'Textos de ejemplo para el prototipo.',
   reels: [
     { title: 'Un poco de baile', category: 'MOVIMIENTO', slot: 1, href: 'https://www.instagram.com/reel/Dce2xw6sZ0I/', image: '/img/reel-Dce2xw6sZ0I.jpg', variant: 'violet' },
     { title: 'Atrévete a ser tú', category: 'CONEXIÓN', slot: 2, href: 'https://www.instagram.com/reel/DdRxMO9s452/', image: '/img/reel-DdRxMO9s452.jpg', variant: 'rose' },
