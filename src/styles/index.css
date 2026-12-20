@@ -128,11 +128,14 @@ h3 { font: 500 31px/1.1 var(--serif); letter-spacing: -.9px; }
 .dropin-location > span:last-child { font-size: 10px; line-height: 1.7; color: #615159; }
 .text-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; font-size: 12px; font-weight: 800; border-top: 1px solid #1113; }
 .text-link:hover { color: #a50050; }
-.private-card { display: flex; align-items: flex-start; gap: 15px; padding: 22px 21px 12px; background: var(--pink); }
+.private-card { padding: 22px 21px 12px; background: var(--pink); }
 .private-icon { flex-shrink: 0; width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; }
-.private-card > div { flex: 1; }
+.class-title { display: flex; align-items: center; gap: 12px; }
 .private-card h3 { font-size: 29px; }
-.private-card p { font-size: 11px; line-height: 1.8; margin: 8px 0; }
+.private-card p { font-size: 12px; line-height: 1.65; margin: 12px 0; }
+.private-card .class-subtitle { font: 600 italic 20px/1.25 var(--serif); margin: 14px 0; color: #741337; }
+.private-card .class-ideal { padding: 10px 14px; background: #fff8f05c; border-left: 2px solid #741337; }
+.private-card .class-heading p { margin: 0; }
 .private-card .text-link { border-top: 0; }
 .enrollment-intro { font-size: 12px; line-height: 1.9; color: #51464a; margin: -3px 0 20px; }
 .campaign-investment { padding: 20px 18px; margin-bottom: 22px; border: 1px solid #1116; border-radius: 4px; background: #f7a5c833; }
@@ -328,7 +331,6 @@ footer { text-align: center; padding: 27px 0 115px; font-size: 9px; color: #5146
 }
 .private-card:has(.sold-stamp) { padding-bottom: 22px; }
 .class-heading { margin-top: 12px; gap: 6px; }
-.class-heading p { margin: 0; }
 @media (max-width: 420px) {
   .workshop-schedules li:has(.sold-stamp) { padding-inline: 9px; }
   .workshop-schedules li:has(.sold-stamp) strong { font-size: 11px; }

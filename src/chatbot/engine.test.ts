@@ -241,3 +241,20 @@ test('la guía respeta cambios de cupo y fin de campaña', () => {
   assert.equal(expired.text, luna.chat.expiredCampaign);
   assert.deepEqual(expired.suggestions, ['Hablar con Luna']);
 });
+
+test('distingue una sesión privada del proceso mensual y de coaching', () => {
+  for (const question of ['Clases particulares', 'Proceso 1 a 1', 'Precio de una clase particular']) {
+    const answer = reply(question);
+    assert.match(answer.text, /mensual 1 a 1/);
+    assert.match(answer.text, /agotados/);
+    assert.equal(answer.action, undefined);
+  }
+  const single = reply('Quiero reservar una clase privada');
+  assert.match(single.text, /sin compromiso mensual/);
+  assert.equal(single.action?.kind, 'whatsapp');
+  const comparison = reply('¿Qué diferencia hay entre clases particulares y privadas?');
+  assert.match(comparison.text, /una sola sesión/);
+  assert.match(comparison.text, /todo el mes/);
+  assert.deepEqual(comparison.suggestions, ['Clases privadas', 'Clases particulares']);
+  assert.equal(reply('Uno a uno + Coaching').text, luna.chat.futureService);
+});

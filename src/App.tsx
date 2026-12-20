@@ -15,15 +15,16 @@ function SoldOut() {
 
 function ClassCard({ service }: { service: typeof luna.privateClass | typeof luna.individualClass }) {
   return <article className="private-card glass-card reveal">
-    <span className="private-icon"><Icon name="spark" size={24} /></span>
-    <div>
+    <div className="class-title">
+      <span className="private-icon"><Icon name="spark" size={24} /></span>
       <h3>{service.title}</h3>
-      {'description' in service && <p>{service.description}</p>}
-      {service.soldOut ? <div className="class-heading"><p>Cupos agotados</p><SoldOut /></div> : <>
-        {'reservation' in service && <p>{service.reservation}</p>}
-        <ExternalLink href={whatsappUrl(service.message)} className="text-link">{luna.privateClass.cta}<Icon name="arrow" size={14} /></ExternalLink>
-      </>}
     </div>
+    <p className="class-subtitle">{service.subtitle}</p>
+    <p>{service.description}</p>
+    <p className="class-ideal"><strong>Ideal si</strong> {service.ideal}</p>
+    {service.soldOut
+      ? <div className="class-heading"><p>Cupos agotados</p><SoldOut /></div>
+      : <ExternalLink href={whatsappUrl(service.message)} className="text-link">Consultar y reservar<Icon name="arrow" size={14} /></ExternalLink>}
   </article>;
 }
 
