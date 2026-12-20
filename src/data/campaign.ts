@@ -18,7 +18,7 @@ export type Campaign = {
   venue: string;
   address: string;
   days: string;
-  schedules: readonly { id: string; time: string; level: string }[];
+  schedules: readonly { id: string; time: string; level: string; soldOut?: boolean }[];
   formUrl: string | null;
   rates: readonly CampaignRate[];
 };
@@ -35,7 +35,7 @@ export const activeCampaign: Campaign = {
   days: 'Martes y jueves',
   schedules: [
     { id: 'introductorio', time: '7:30 p. m. a 8:30 p. m.', level: 'All Levels Introductorio' },
-    { id: 'retador', time: '8:30 p. m. a 9:30 p. m.', level: 'All Levels Retador' },
+    { id: 'retador', time: '8:30 p. m. a 9:30 p. m.', level: 'All Levels Retador', soldOut: true },
   ],
   formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfUKICKKvQZYcsU4XhR0zmPQ5EEpFZ_e046aBxMn2uL9r7UwA/viewform?usp=header',
   rates: [

@@ -60,9 +60,10 @@ h3 { font: 500 31px/1.1 var(--serif); letter-spacing: -.9px; }
 .heading-star { position: absolute; right: 0; bottom: 0; color: #b60058; font: 35px/1 var(--serif); }
 .workshop-card { border: 1px solid var(--ink); background: linear-gradient(130deg, #f8eee5, #f8c4d8); border-radius: 5px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; margin-bottom: 28px; }
 .workshop-art { position: relative; padding: 22px; min-height: 175px; border-bottom: 1px solid var(--ink); background: radial-gradient(ellipse at 100% 100%, #f7a5c8aa, transparent 70%), var(--cream); }
+.workshop-art-copy { container-type: inline-size; }
 .workshop-art-copy .eyebrow { font-size: 8px; color: var(--ink); }
-.dance-title { margin: 12px 0 11px; font: 400 43px/.8 var(--display); letter-spacing: -2.5px; }
-.dance-title > span { display: block; color: #ad0953; font: 500 italic 35px/1 var(--serif); letter-spacing: -1.8px; margin-top: 4px; }
+.dance-title { margin: 12px 0 11px; font: 400 min(43px, 12cqi)/1 var(--display); letter-spacing: -.055em; }
+.dance-title > span { display: block; color: #ad0953; font: 500 italic min(35px, 10.7cqi)/1.15 var(--serif); letter-spacing: -.045em; margin-top: 4px; }
 .art-caption { font-size: 8px; letter-spacing: .5px; font-weight: 700; }
 .art-edition { display: flex; align-items: center; gap: 9px; margin-top: 16px; font: 400 25px/1 var(--display); color: #111; letter-spacing: -1px; }
 .art-edition > span { letter-spacing: 2px; font: 700 9px/1.5 'Manrope', sans-serif; }
@@ -294,5 +295,43 @@ footer { text-align: center; padding: 27px 0 115px; font-size: 9px; color: #5146
 .reveal:nth-of-type(3) { animation-delay: .16s; }
 .reveal:nth-of-type(4) { animation-delay: .24s; }
 @media (min-width: 600px) { .site-shell { border-inline: 1px solid #1112; } .hero-collage { height: 450px; } .hero-handwriting { bottom: 38px; font-size: 35px; } .topline { padding-block: 23px; } }
-@media (max-width: 359px) { .site-shell { padding-inline: 16px; } .hero-collage, .brand-strip, .testimonials { margin-inline: -16px; } .testimonials { padding-inline: 16px; } .hero-collage { height: 360px; } .hero-firstname { font-size: 80px; } .hero-lastname { font-size: 60px; letter-spacing: -3px; } .hero-collage h1 { top: 68px; } .hero-handwriting { font-size: 26px; bottom: 25px; } .hero-star { bottom: 118px; font-size: 55px; } .social-links { gap: 6px; } .social-links > a, .social-soon { padding-inline: 9px; font-size: 10px; } h2 { font-size: 29px; } .heading-star { display: none; } .workshop-body, .coaching-card, .dropin-card { padding-inline: 18px; } .dance-title { font-size: 37px; } .dance-title > span { font-size: 30px; } .art-edition { font-size: 39px; right: 12px; } .workshop-art { padding-inline: 18px; } .reel { min-height: 165px; } .reel-caption strong { font-size: 19px; } .chat-header { padding: 13px; gap: 8px; } .chat-header h2 { font-size: 13px; } }
+@media (max-width: 359px) { .site-shell { padding-inline: 16px; } .hero-collage, .brand-strip, .testimonials { margin-inline: -16px; } .testimonials { padding-inline: 16px; } .hero-collage { height: 360px; } .hero-firstname { font-size: 80px; } .hero-lastname { font-size: 60px; letter-spacing: -3px; } .hero-collage h1 { top: 68px; } .hero-handwriting { font-size: 26px; bottom: 25px; } .hero-star { bottom: 118px; font-size: 55px; } .social-links { gap: 6px; } .social-links > a, .social-soon { padding-inline: 9px; font-size: 10px; } h2 { font-size: 29px; } .heading-star { display: none; } .workshop-body, .coaching-card, .dropin-card { padding-inline: 18px; }  .art-edition { font-size: 39px; right: 12px; } .workshop-art { padding-inline: 18px; } .reel { min-height: 165px; } .reel-caption strong { font-size: 19px; } .chat-header { padding: 13px; gap: 8px; } .chat-header h2 { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .luna-theme *, .luna-theme *::before, .luna-theme *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.profile-roles span { display: block; line-height: 1.85; }
+.class-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.workshop-schedules li:has(.sold-stamp) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.workshop-schedules .sold-stamp { grid-column: 2; grid-row: 1 / 3; }
+.sold-stamp {
+  position: relative;
+  flex: none;
+  padding: .52em .7em;
+  border: 0;
+  border-radius: 2px;
+  background: #c51f17;
+  color: white;
+  opacity: 1;
+  font: 400 clamp(11px, 3.6vw, 17px)/1.1 var(--display);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transform: rotate(9deg);
+  outline: .12em solid white;
+  outline-offset: -.3em;
+  cursor: default;
+}
+.sold-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/img/stamp-grain.svg') center / 120px 42px;
+  pointer-events: none;
+}
+.private-card:has(.sold-stamp) { padding-bottom: 22px; }
+.class-heading { margin-top: 12px; gap: 6px; }
+.class-heading p { margin: 0; }
+@media (max-width: 420px) {
+  .workshop-schedules li:has(.sold-stamp) { padding-inline: 9px; }
+  .workshop-schedules li:has(.sold-stamp) strong { font-size: 11px; }
+  .workshop-schedules .sold-stamp { font-size: 11px; }
+  .private-card h3 { font-size: 24px; }
+}

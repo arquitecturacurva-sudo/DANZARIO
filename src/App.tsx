@@ -9,7 +9,26 @@ import { EnrollmentInfo } from './components/EnrollmentInfo';
 import { activeCampaign } from './data/campaign';
 import { officialFormUrl } from './chatbot/campaign';
 
+function SoldOut() {
+  return <button type="button" disabled className="sold-stamp" aria-label="Sold out, cupos agotados">SOLD OUT</button>;
+}
+
+function ClassCard({ service }: { service: typeof luna.privateClass | typeof luna.individualClass }) {
+  return <article className="private-card glass-card reveal">
+    <span className="private-icon"><Icon name="spark" size={24} /></span>
+    <div>
+      <h3>{service.title}</h3>
+      {'description' in service && <p>{service.description}</p>}
+      {service.soldOut ? <div className="class-heading"><p>Cupos agotados</p><SoldOut /></div> : <>
+        {'reservation' in service && <p>{service.reservation}</p>}
+        <ExternalLink href={whatsappUrl(service.message)} className="text-link">{luna.privateClass.cta}<Icon name="arrow" size={14} /></ExternalLink>
+      </>}
+    </div>
+  </article>;
+}
+
 export default function App() {
+  const workshopFull = luna.workshop.schedules.every(slot => slot.soldOut);
   const registrationUrl = officialFormUrl(activeCampaign) ?? whatsappUrl(luna.workshop.message);
   return <div className="ohf luna-theme">
     <a className="skip-link" href="#clases">{luna.ui.skip}</a>
@@ -28,7 +47,7 @@ export default function App() {
           <div className="profile-identity"><div className="avatar-wrap"><Img src={luna.images.avatar} alt="Luna Carrasco" variant="avatar" priority /><span className="avatar-spark"><Icon name="spark" size={16} /></span></div>
           <ExternalLink className="profile-handle" href={luna.instagram}>{luna.handle}<Icon name="arrow" size={12} /></ExternalLink>
           </div>
-          <p className="profile-roles">{luna.roles}</p>
+          <p className="profile-roles">{luna.roles.map(line => <span key={line}>{line}</span>)}</p>
           <p className="profile-quote">{luna.quote}</p>
           <div className="social-links" aria-label="Redes sociales">
             <ExternalLink href={luna.instagram} aria-label="Luna en Instagram"><Icon name="instagram" size={17} /><span>{luna.socials.instagram}</span></ExternalLink>
@@ -48,9 +67,11 @@ export default function App() {
             <div className="workshop-body"><div className="workshop-meta"><span className="eyebrow">{luna.workshop.months}</span><span className="level-tag">{luna.workshop.level}</span></div>
               <h3>{luna.workshop.title}</h3><p className="workshop-manifesto">{luna.workshop.manifesto}</p><p className="workshop-description">{luna.workshop.description}</p>
               <ul className="class-details"><li><Icon name="calendar" size={16} />{luna.workshop.startLabel} {luna.workshop.start}</li><li><Icon name="clock" size={16} />{luna.workshop.days} · {luna.visual.monthlyClasses}</li><li><Icon name="pin" size={16} />{luna.workshop.address}</li></ul>
-              <div className="workshop-schedules"><p className="eyebrow">{luna.workshop.schedulesLabel}</p><ul>{luna.workshop.schedules.map((slot) => <li key={slot.id}><strong>{slot.time}</strong><span>{slot.level}</span></li>)}</ul></div>
+              <div className="workshop-schedules"><p className="eyebrow">{luna.workshop.schedulesLabel}</p><ul>{luna.workshop.schedules.map((slot) => <li key={slot.id}><strong>{slot.time}</strong><span>{slot.level}</span>{slot.soldOut && <SoldOut />}</li>)}</ul></div>
+              {workshopFull ? <SoldOut /> : <>
               <div className="soldout"><span />{luna.workshop.badge}</div>
               <ExternalLink href={registrationUrl} className="ohf-btn-accent button button-primary">{officialFormUrl(activeCampaign) ? luna.chat.formCta : luna.workshop.cta}<Icon name="arrow" size={17} /></ExternalLink>
+              </>}
               <EnrollmentInfo />
             </div>
           </article>
@@ -61,7 +82,8 @@ export default function App() {
 
           <article className="dropin-card glass-card reveal"><p className="eyebrow">{luna.dropIn.eyebrow}</p><h3>{luna.dropIn.title}</h3><p className="service-description">{luna.dropIn.description}</p><p className="service-description">{luna.dropIn.participation}</p><ExternalLink href={whatsappUrl(luna.dropIn.message)} className="text-link">{luna.dropIn.cta}<Icon name="arrow" size={16} /></ExternalLink></article>
 
-          <article className="private-card glass-card reveal"><span className="private-icon"><Icon name="spark" size={24} /></span><div><h3>{luna.privateClass.title}</h3><p>{luna.privateClass.description}</p><p>{luna.privateClass.reservation}</p><ExternalLink href={whatsappUrl(luna.privateClass.message)} className="text-link">{luna.privateClass.cta}<Icon name="arrow" size={14} /></ExternalLink></div></article>
+          <ClassCard service={luna.privateClass} />
+          <ClassCard service={luna.individualClass} />
         </section>
 
         <Testimonials />
