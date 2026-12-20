@@ -41,7 +41,7 @@ Servicios actuales: Taller Coreográfico · Verano 2027 (con «Bailar, sentir, c
 
 El chatbot presenta primero el Taller y ofrece «Conocer la experiencia» o «Quiero inscribirme». Los seis pasos compartidos por la página y el chat están en `luna.enrollment.steps`: completar datos, indicar participación previa, elegir horario, revisar la información de pago, pagar y adjuntar el comprobante en el formulario, y aceptar los términos. La inscripción se confirma tras verificar el pago. No pide datos personales, médicos ni archivos por chat, ni comprueba pagos o reserva vacantes. **La inscripción abre el formulario oficial de 2027** configurado en `activeCampaign.formUrl`, con el enlace actualizado que termina en `viewform?usp=header`. Luna sigue atendiendo dudas y casos particulares. Para cambiar el formulario, sustituye esa URL HTTPS; si se deja `null`, el chat vuelve a derivar a Luna. No reutilices el formulario histórico de julio para enero.
 
-Las miniaturas son ejemplos. Los reels apuntan al perfil de Instagram; reemplaza los enlaces por URLs de reels reales si corresponde. La conversación solo vive en memoria y se pierde al recargar.
+Las tarjetas abren cada reel en Instagram. /api/reels lee A1:E4 de la pestaña Reels. La portada de Drive de la columna E es opcional y tiene prioridad sobre la imagen local asociada al enlace del reel. Si Sheets no responde se usa la selección local de src/data/luna.ts. La conversación solo vive en memoria y se pierde al recargar.
 
 La sección de colaboraciones tiene un contacto específico para marcas, workshops, eventos y producciones. «Bailamos sin fronteras» está preparada por separado y se muestra al configurar el enlace directo de suscripción en `luna.instagramSubscription`; no se sustituye por el perfil general.
 

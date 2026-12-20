@@ -1,3 +1,4 @@
+import { Reels } from './components/Reels';
 import { luna, whatsappUrl } from './data/luna';
 import { Chatbot } from './components/Chatbot';
 import { ExternalLink } from './components/ExternalLink';
@@ -65,7 +66,7 @@ export default function App() {
 
         <Testimonials />
 
-        <section id="contenido" className="content-section section-space" aria-labelledby="content-title"><div className="section-heading"><p className="eyebrow">{luna.sections.contentNote}</p><h2 id="content-title">{luna.sections.content}</h2></div><div className="reel-grid">{luna.reels.map((reel, index) => <ExternalLink key={reel.title} href={luna.instagram} className={`reel reel-${reel.variant}`} aria-label={`${reel.title}, ver perfil de Instagram`}><Img src={reel.image} alt="" variant={reel.variant} /><span className="reel-top"><Icon name="instagram" size={15} /><span>0{index + 1}</span></span><span className="reel-play"><Icon name="play" size={20} /></span><span className="reel-caption"><small>{reel.category}</small><strong>{reel.title}</strong></span></ExternalLink>)}</div><p className="reel-disclaimer">{luna.reelDisclaimer}</p><ExternalLink href={luna.instagram} className="instagram-link">{luna.sections.contentLink}<Icon name="arrow" size={14} /></ExternalLink></section>
+        <Reels />
 
         <section className="collaborations section-space" aria-labelledby="collaborations-title"><p className="eyebrow">{luna.collaborations.eyebrow}</p><h2 id="collaborations-title">{luna.collaborations.title}</h2><p className="connection-description">{luna.collaborations.description}</p><ExternalLink className="button button-outline" href={whatsappUrl(luna.collaborations.message)}>{luna.collaborations.cta}<Icon name="arrow" size={16} /></ExternalLink></section>
         {luna.instagramSubscription ? <section className="international section-space" aria-labelledby="international-title"><Icon name="globe" size={26} /><p className="eyebrow">{luna.international.eyebrow}</p><h2 id="international-title">{luna.international.title}</h2><p className="connection-description">{luna.international.description}</p><ExternalLink className="button button-primary" href={luna.instagramSubscription}>{luna.international.cta}<Icon name="instagram" size={17} /></ExternalLink></section> : null}

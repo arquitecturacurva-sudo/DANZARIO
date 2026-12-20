@@ -1,35 +1,8 @@
+import { csvRows, driveImage } from './_sheets.ts';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const sheet = 'https://docs.google.com/spreadsheets/d/1HmoyMNdt7aL3FzMUGehBCieaK0qwcpRGthqfIG8Dgz8/gviz/tq?tqx=out:csv&gid=0&headers=1&range=C2:E8';
 
-// A quoted cell may contain commas, escaped quotes or several paragraphs.
-function csvRows(csv: string) {
-  const rows: string[][] = [];
-  let row: string[] = [], value = '', quoted = false;
-  const input = csv.replace(/\r\n?/g, '\n') + '\n';
-  for (let i = 0; i < input.length; i++) {
-    const char = input[i];
-    if (char === '"') {
-      if (quoted && input[i + 1] === '"') {
-        value += '"';
-        i++;
-      } else quoted = !quoted;
-    } else if (!quoted && (char === ',' || char === '\n')) {
-      row.push(value.trim());
-      value = '';
-      if (char === '\n') {
-        rows.push(row);
-        row = [];
-      }
-    } else value += char;
-  }
-  return quoted ? [] : rows;
-}
-
-function profilePhoto(link = '') {
-  const id = link.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)(?:[/?#]|$)/)?.[1];
-  return id ? 'https://lh3.googleusercontent.com/d/' + id + '=s192-c' : undefined;
-}
 export function selectedTestimonials(csv: string) {
   const [headers, ...rows] = csvRows(csv);
   if (!headers?.[0]?.startsWith('Nombre de la que escribe') ||
@@ -38,7 +11,7 @@ export function selectedTestimonials(csv: string) {
     if (!fullName || !quote) return [];
     const parts = fullName.split(/\s+/);
     const initials = parts.slice(0, 2).map(part => Array.from(part)[0]).join('').toUpperCase();
-    return [{ name: parts.join(' '), initials, quote, detail: '', image: profilePhoto(link) }];
+    return [{ name: parts.join(' '), initials, quote, detail: '', image: driveImage(link) }];
   });
 }
 

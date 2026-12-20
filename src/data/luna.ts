@@ -139,11 +139,10 @@ export const luna = {
   ] as readonly Testimonial[],
   testimonialDisclaimer: 'Textos de ejemplo para el prototipo.',
   reels: [
-    { title: 'Un poco de baile', category: 'MOVIMIENTO', image: '', variant: 'violet' },
-    { title: 'Atrévete a ser tú', category: 'CONEXIÓN', image: '', variant: 'rose' },
-    { title: 'Dentro del proceso', category: 'CREACIÓN', image: '', variant: 'orange' },
+    { title: 'Un poco de baile', category: 'MOVIMIENTO', slot: 1, href: 'https://www.instagram.com/reel/Dce2xw6sZ0I/', image: '/img/reel-Dce2xw6sZ0I.jpg', variant: 'violet' },
+    { title: 'Atrévete a ser tú', category: 'CONEXIÓN', slot: 2, href: 'https://www.instagram.com/reel/DdRxMO9s452/', image: '/img/reel-DdRxMO9s452.jpg', variant: 'rose' },
+    { title: 'Dentro del proceso', category: 'CREACIÓN', slot: 3, href: 'https://www.instagram.com/reel/DhEAZ12sA1H/', image: '/img/reel-DhEAZ12sA1H.jpg', variant: 'orange' },
   ],
-  reelDisclaimer: 'Vista previa de ejemplo · abre el perfil de Instagram',
   collaborations: {
     title: 'Creemos algo juntas', eyebrow: 'COLABORACIONES',
     description: 'Marcas, workshops, eventos y proyectos audiovisuales. Si tienes una idea para crear juntas, conversemos.',

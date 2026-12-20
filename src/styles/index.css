@@ -219,7 +219,6 @@ figcaption > svg { margin-left: auto; color: var(--pink); }
 .reel-caption { display: grid; gap: 7px; position: absolute; bottom: 15px; inset-inline: 10px; }
 .reel-caption small { font-size: 7px; letter-spacing: .7px; color: #ffd9ea; }
 .reel-caption strong { font: 500 italic 21px/1.1 var(--serif); max-width: 90px; }
-.reel-disclaimer { text-align: center; font-size: 9px; line-height: 1.7; margin: 13px 0 2px; color: #615159; }
 .instagram-link { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; width: fit-content; margin: auto; font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .collaborations, .international { text-align: center; padding: 29px 0; border-block: 1px solid #1116; }
 .collaborations .eyebrow, .international .eyebrow { font-size: 8px; }
